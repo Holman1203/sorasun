@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorasun Foundation — Liberating Lives, Building Brighter Futures</title>
+<meta name="description" content="Sorasun Foundation (SRF) delivers health, protection, clean water, education and livelihood programmes to vulnerable communities across Adamawa State, Nigeria. Donate, volunteer or partner with us.">
+<link rel="icon" type="image/svg+xml" href="assets/img/logo-mark.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="light">
+
+<a href="#main" class="skip-link">Skip to main content</a>
+<span id="top"></span>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <svg width="60" height="60" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="11" fill="var(--color-primary)"></circle>
+    <path d="M5 14a7 7 0 0 1 14 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></path>
+    <line x1="2.3" y1="14" x2="21.7" y2="14" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></line>
+    <line x1="12" y1="3" x2="12" y2="6.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></line>
+    <line x1="6.2" y1="4.8" x2="7.9" y2="7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></line>
+    <line x1="17.8" y1="4.8" x2="16.1" y2="7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></line>
+  </svg>
+  <div class="loader-track"><div class="loader-bar" id="loaderBar"></div></div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="siteHeader">
+  <div class="container site-header__bar">
+    <a href="#top" class="brand">
+      <span class="brand__mark"><img src="assets/img/logo-mark.svg" alt="Sorasun Foundation"></span>
+      <span class="brand__name">Sorasun Foundation</span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="#top" class="nav__link">Home</a>
+
+      <div class="nav__item" id="whoWeAreDropdown">
+        <button type="button" class="nav__btn" aria-haspopup="true">
+          Who We Are
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="dropdown dropdown--narrow">
+          <div class="dropdown__panel">
+            <a href="about.html" class="dropdown__item">About Us</a>
+            <a href="about.html#mission" class="dropdown__item">Mission</a>
+            <a href="about.html#vision" class="dropdown__item">Vision and Core Value</a>
+            <a href="about.html#team" class="dropdown__item">Our Team</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav__item" id="whatWeDoDropdown">
+        <button type="button" class="nav__btn" aria-haspopup="true">
+          What We Do
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="dropdown">
+          <div class="dropdown__panel">
+            <div class="dropdown__grid">
+              <a href="programs.html#health" class="dropdown__item">Health</a>
+              <a href="programs.html#education" class="dropdown__item">Education</a>
+              <a href="programs.html#nutrition" class="dropdown__item">Nutrition</a>
+              <a href="programs.html#wash" class="dropdown__item">WASH</a>
+              <a href="programs.html#livelihood" class="dropdown__item">Livelihood</a>
+              <a href="programs.html#protection" class="dropdown__item">Child Protection</a>
+              <a href="programs.html#peace" class="dropdown__item">Peacebuilding</a>
+              <a href="programs.html#youth" class="dropdown__item">Youth Development</a>
+            </div>
+            <a href="programs.html" class="dropdown__all">
+              View all programs
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav__item" id="highlightDropdown">
+        <button type="button" class="nav__btn" aria-haspopup="true">
+          Our Highlight
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="dropdown dropdown--narrow">
+          <div class="dropdown__panel">
+            <a href="news.html" class="dropdown__item">News and Stories</a>
+            <a href="gallery.html" class="dropdown__item">Gallery</a>
+            <a href="events.html" class="dropdown__item">Event</a>
+            <a href="publications.html" class="dropdown__item">Publication</a>
+            <a href="#impact" class="dropdown__item">Our Impact</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav__item" id="involvedDropdown">
+        <button type="button" class="nav__btn" aria-haspopup="true">
+          Get Involved
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="dropdown dropdown--narrow">
+          <div class="dropdown__panel">
+            <a href="careers.html" class="dropdown__item">Career</a>
+            <a href="get-involved.html" class="dropdown__item">Partnership</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="icon-btn" aria-label="Search" id="searchToggle">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </button>
+      <button type="button" class="icon-btn" aria-label="Toggle dark mode" id="themeToggle">
+        <svg class="theme-icon--light" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"></circle><line x1="12" y1="1.5" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22.5"></line><line x1="4.2" y1="4.2" x2="6" y2="6"></line><line x1="18" y1="18" x2="19.8" y2="19.8"></line><line x1="1.5" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22.5" y2="12"></line><line x1="4.2" y1="19.8" x2="6" y2="18"></line><line x1="18" y1="6" x2="19.8" y2="4.2"></line></svg>
+        <svg class="theme-icon--dark" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.6A8.2 8.2 0 1 1 10.4 4a6.6 6.6 0 0 0 9.6 9.6z"></path></svg>
+      </button>
+      <a href="#donate" class="btn btn--primary btn--md">Donate Now</a>
+      <button type="button" class="icon-btn icon-btn--outline menu-toggle" aria-label="Open menu" id="menuToggle">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="search-bar" id="searchBar">
+    <div class="search-bar__inner">
+      <input type="search" class="input" id="searchInput" placeholder="Search programmes, news, FAQs…" style="max-width:440px" autocomplete="off">
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE DRAWER -->
+<div class="drawer-scrim" id="drawerScrim"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer__close"><button type="button" aria-label="Close menu" id="drawerClose">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="6" y1="18" x2="18" y2="6"></line></svg>
+  </button></div>
+  <nav aria-label="Mobile">
+    <a href="#top" class="drawer-link">Home</a>
+
+    <span class="drawer__label">Who We Are</span>
+    <a href="about.html" class="drawer-sublink">About Us</a>
+    <a href="about.html#mission" class="drawer-sublink">Mission</a>
+    <a href="about.html#vision" class="drawer-sublink">Vision and Core Value</a>
+    <a href="about.html#team" class="drawer-sublink">Our Team</a>
+
+    <span class="drawer__label">What We Do</span>
+    <a href="programs.html" class="drawer-sublink">All Programs</a>
+
+    <span class="drawer__label">Our Highlight</span>
+    <a href="news.html" class="drawer-sublink">News and Stories</a>
+    <a href="gallery.html" class="drawer-sublink">Gallery</a>
+    <a href="events.html" class="drawer-sublink">Event</a>
+    <a href="publications.html" class="drawer-sublink">Publication</a>
+    <a href="#impact" class="drawer-sublink drawer-link">Our Impact</a>
+
+    <span class="drawer__label">Get Involved</span>
+    <a href="careers.html" class="drawer-sublink">Career</a>
+    <a href="get-involved.html" class="drawer-sublink">Partnership</a>
+  </nav>
+  <div class="drawer__cta">
+    <a href="#donate" class="btn btn--primary btn--lg btn--block drawer-link">Donate Now</a>
+    <a href="#contact" class="drawer-link drawer__contact">Contact Us</a>
+  </div>
+</div>
+
+<!-- ================= MAIN ================= -->
+<main id="main">
+
+<!-- HERO SLIDER: three thematic areas -->
+<section class="hero" aria-label="Hero" id="heroSlider">
+  <div class="hero-slide is-active" data-index="0">
+    <img class="hero-slide__bg" src="assets/img/stock/hero-health.jpg" alt="" loading="eager">
+    <div class="hero-slide__overlay"></div>
+    <div class="hero__inner reveal is-visible" data-reveal="hero">
+      <span class="hero__badge">Health &amp; Protection · Adamawa State, Nigeria</span>
+      <h1>Every Life Deserves A Fair Chance</h1>
+      <p>We deliver health, protection, clean water and opportunity to families across Adamawa State — reaching communities that conflict, poverty and crisis have left behind.</p>
+      <div class="hero__actions">
+        <a href="#donate" class="btn btn--primary btn--lg">Donate Now</a>
+        <a href="get-involved.html" class="btn btn--secondary btn--lg">Join Us</a>
+        <a href="#programs" class="hero__explore">
+          Explore Our Work
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+      </div>
+      <div class="hero__social">
+        <div class="avatars">
+          <span class="avatar">H M</span><span class="avatar">A S</span><span class="avatar">F B</span><span class="avatar">Z U</span>
+        </div>
+        <span>Join 450+ volunteers standing with our communities</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-slide" data-index="1">
+    <img class="hero-slide__bg" src="assets/img/stock/hero-wash.jpg" alt="" loading="lazy">
+    <div class="hero-slide__overlay"></div>
+    <div class="hero__inner reveal is-visible" data-reveal="hero2">
+      <span class="hero__badge">Clean Water &amp; WASH · Adamawa State, Nigeria</span>
+      <h1>Clean Water Changes Everything</h1>
+      <p>From boreholes to sanitation training, we're closing the water gap for communities in Hong, Gombi and beyond — one borehole, one household at a time.</p>
+      <div class="hero__actions">
+        <a href="#donate" class="btn btn--primary btn--lg">Donate Now</a>
+        <a href="programs.html#wash" class="btn btn--secondary btn--lg">See WASH Work</a>
+        <a href="#programs" class="hero__explore">
+          Explore Our Work
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+      </div>
+      <div class="hero__social">
+        <div class="avatars">
+          <span class="avatar">H M</span><span class="avatar">A S</span><span class="avatar">F B</span><span class="avatar">Z U</span>
+        </div>
+        <span>1,200+ people now within 500m of a solar borehole</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-slide" data-index="2">
+    <img class="hero-slide__bg" src="assets/img/stock/hero-education.jpg" alt="" loading="lazy">
+    <div class="hero-slide__overlay"></div>
+    <div class="hero__inner reveal is-visible" data-reveal="hero3">
+      <span class="hero__badge">Education &amp; Livelihood · Adamawa State, Nigeria</span>
+      <h1>Building Skills For Brighter Futures</h1>
+      <p>Classrooms, vocational training and start-up grants are giving children and young people the tools to build futures of their own choosing.</p>
+      <div class="hero__actions">
+        <a href="#donate" class="btn btn--primary btn--lg">Donate Now</a>
+        <a href="get-involved.html" class="btn btn--secondary btn--lg">Join Us</a>
+        <a href="#programs" class="hero__explore">
+          Explore Our Work
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+      </div>
+      <div class="hero__social">
+        <div class="avatars">
+          <span class="avatar">H M</span><span class="avatar">A S</span><span class="avatar">F B</span><span class="avatar">Z U</span>
+        </div>
+        <span>60+ projects completed across four states</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-dots" id="heroDots">
+    <button type="button" class="is-active" data-index="0" aria-label="Show Health & Protection slide"></button>
+    <button type="button" data-index="1" aria-label="Show Clean Water & WASH slide"></button>
+    <button type="button" data-index="2" aria-label="Show Education & Livelihood slide"></button>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" aria-label="Our reach" style="padding-top:0;padding-bottom:0">
+  <div class="stats__card reveal" data-reveal="stats">
+    <div class="stat"><span class="stat__num" data-target="120" data-suffix="+">0+</span><span class="stat__label">Communities Reached</span></div>
+    <div class="stat"><span class="stat__num" data-target="85000" data-suffix="+">0+</span><span class="stat__label">Beneficiaries Supported</span></div>
+    <div class="stat"><span class="stat__num" data-target="450" data-suffix="+">0+</span><span class="stat__label">Active Volunteers</span></div>
+    <div class="stat"><span class="stat__num" data-target="60" data-suffix="+">0+</span><span class="stat__label">Projects Completed</span></div>
+    <div class="stat"><span class="stat__num" data-target="4" data-suffix="">0</span><span class="stat__label">States Covered</span></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="bg-raised" aria-label="About us" style="padding-top:150px">
+  <div class="container reveal" data-reveal="about">
+    <div class="about-grid">
+      <div class="about-photo">
+        <img src="assets/img/stock/about-team.jpg" alt="Sorasun Foundation field team at work in an Adamawa community" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div class="about-copy">
+        <span class="eyebrow">About Us</span>
+        <h2>Founded In Crisis. Built On Purpose.</h2>
+        <p>Sorasun Foundation (SRF) is a non-governmental, non-political, non-profit organization founded in 2020 and based in Yola, Adamawa State. We exist to stand with the most vulnerable — survivors of violence, exploitation and displacement — and to help every person live a safe, dignified and purposeful life.</p>
+        <div class="about-cards">
+          <div class="card"><strong>Our Vision</strong><span>A Nigeria where every community has access to safety, health and opportunity — regardless of conflict, poverty or crisis.</span></div>
+          <div class="card"><strong>Our Mission</strong><span>To deliver humanitarian and development programmes that protect vulnerable people, restore dignity, and build resilient, self-reliant communities.</span></div>
+        </div>
+        <a href="about.html" class="link-arrow">Learn more about our story <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+      </div>
+    </div>
+
+    <div class="values-grid">
+      <div class="value-card"><h3>Compassion</h3><p>We treat every person we serve with dignity, empathy and respect.</p></div>
+      <div class="value-card"><h3>Integrity</h3><p>We are honest, transparent and accountable in everything we do.</p></div>
+      <div class="value-card"><h3>Impartiality</h3><p>Non-bias and non-political — we serve based on need alone.</p></div>
+      <div class="value-card"><h3>Community First</h3><p>Communities lead; we walk alongside them, never ahead of them.</p></div>
+    </div>
+
+    <div class="timeline">
+      <h3>Milestones Along The Way</h3>
+      <div class="timeline__item">
+        <div class="timeline__rail"><span class="timeline__dot"></span><span class="timeline__line"></span></div>
+        <div class="timeline__body"><span class="timeline__year">2020</span><span class="timeline__text">Sorasun Foundation is founded in Yola, Adamawa State.</span></div>
+      </div>
+      <div class="timeline__item">
+        <div class="timeline__rail"><span class="timeline__dot"></span><span class="timeline__line"></span></div>
+        <div class="timeline__body"><span class="timeline__year">2021</span><span class="timeline__text">First WASH interventions begin in Hong & Gombi LGAs.</span></div>
+      </div>
+      <div class="timeline__item">
+        <div class="timeline__rail"><span class="timeline__dot"></span><span class="timeline__line"></span></div>
+        <div class="timeline__body"><span class="timeline__year">2023</span><span class="timeline__text">Peacebuilding programme launches in Lamurde & Guyuk with UNDP.</span></div>
+      </div>
+      <div class="timeline__item">
+        <div class="timeline__rail"><span class="timeline__dot"></span></div>
+        <div class="timeline__body"><span class="timeline__year">2025</span><span class="timeline__text">Partnership with UNICEF expands child protection and health services.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs" class="bg-base" aria-label="Our programs">
+  <div class="container reveal" data-reveal="programs">
+    <div class="section-head">
+      <span class="eyebrow">Our Programs</span>
+      <h2>Where We Focus Our Work</h2>
+      <p>Eight interconnected programmes, one goal: communities that are healthier, safer and more self-reliant.</p>
+    </div>
+
+    <div class="programs-grid">
+      <article class="program-card">
+        <div class="program-card__photo"><img src="assets/img/stock/prog-health.jpg" alt="Community health outreach" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="program-card__body">
+          <span class="program-card__icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3l-1.4-1.3C5.4 14.6 2 11.5 2 7.7 2 4.6 4.4 2 7.5 2c1.7 0 3.4.8 4.5 2.1C13.1 2.8 14.8 2 16.5 2 19.6 2 22 4.6 22 7.7c0 3.8-3.4 6.9-8.6 11.3L12 20.3z"></path></svg></span>
+          <h3>Health</h3>
+          <p>Expanding access to primary healthcare, maternal care and community health education across underserved communities.</p>
+          <a href="programs.html#health" class="link-arrow">Read more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+        </div>
+      </article>
+
+      <article class="program-card">
+        <div class="program-card__photo"><img src="assets/img/stock/prog-education.jpg" alt="Children learning in a classroom" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="program-card__body">
+          <span class="program-card__icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5c-1.6-1-4-1.5-6-1.5-1 0-2 .1-3 .4v13c1-.3 2-.4 3-.4 2 0 4.4.5 6 1.5m0-13c1.6-1 4-1.5 6-1.5 1 0 2 .1 3 .4v13c-1-.3-2-.4-3-.4-2 0-4.4.5-6 1.5m0-13v13"></path></svg></span>
+          <h3>Education</h3>
+          <p>Supporting inclusive, quality learning for displaced and vulnerable children through schools, materials and teacher training.</p>
+          <a href="programs.html#education" class="link-arrow">Read more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+        </div>
+      </article>
+
+      <article class="program-card">
+        <div class="program-card__photo"><img src="assets/img/stock/prog-nutrition.jpg" alt="Mother and child nutrition support" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="program-card__body">
+          <span class="program-card__icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.5c0-1.5.8-2.8 2-3.5"></path><path d="M12 8.5c-3 0-5 2.5-5 6 0 3.5 2.2 7 4.3 7 .8 0 1.2-.3 1.7-.3s.9.3 1.7.3c2.1 0 4.3-3.5 4.3-7 0-3.5-2-6-5-6-.6 0-1.1.1-1.5.3-.4-.2-.9-.3-1.5-.3z"></path></svg></span>
+          <h3>Nutrition</h3>
+          <p>Screening and treating child malnutrition and equipping mothers with infant and young child feeding knowledge.</p>
+          <a href="programs.html#nutrition" class="link-arrow">Read more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+        </div>
+      </article>
+
+      <article class="program-card">
+        <div class="program-card__photo"><img src="assets/img/stock/prog-wash.jpg" alt="Clean water borehole" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="program-card__body">
+          <span class="program-card__icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.3 0 5.8 7.1 5.8 11A5.8 5.8 0 1 1 6.2 14C6.2 10.1 11.7 3 12 3z"></path></svg></span>
+          <h3>WASH</h3>
+          <p>Building boreholes, testing water quality, and improving sanitation across Hong, Gombi and neighbouring LGAs.</p>
+          <a href="programs.html#wash" class="link-arrow">Read more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+        </div>
+      </article>
+
+      <article class="program-card">
+        <div class="program-card__photo"><img src="assets/img/stock/prog-livelihood.jpg" alt="Vocational skills training" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="program-card__body">
+          <span class="program-card__icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-6"></path><path d="M12 15c-3.5 0-6.5-2.5-6.5-7 4.5 0 6.5 2.5 6.5 7z"></path><path d="M12 15c3.5 0 6.5-3 6.5-8-4.8.3-6.5 3.5-6.5 8z"></path></svg></span>
+          <h3>Livelihood</h3>
+          <p>Equipping women and youth with vocational skills, start-up grants and market access for sustainable income.</p>
+          <a href="programs.html#livelihood" class="link-arrow">Read more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+        </div>
+      </article>
+
+      <article class="program-card">
+        <div class="program-card__photo"><img src="assets/img/stock/prog-protection.jpg" alt="Child protection and safeguarding" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="program-card__body">
+          <span class="program-card__icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3.5v5.5c0 5-3.2 8.5-7 9.8-3.8-1.3-7-4.8-7-9.8V6.5L12 3z"></path><path d="M9 12l2 2 4-4.5"></path></svg></span>
+          <h3>Child Protection</h3>
+          <p>Safeguarding children and survivors of violence and exploitation through case management and community support.</p>
+          <a href="programs.html#protection" class="link-arrow">Read more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+        </div>
+      </article>
+
+      <article class="program-card">
+        <div class="program-card__photo"><img src="assets/img/stock/prog-peace.jpg" alt="Community peacebuilding dialogue" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="program-card__body">
+          <span class="program-card__icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"></circle><circle cx="15" cy="12" r="6"></circle></svg></span>
+          <h3>Peacebuilding</h3>
+          <p>Facilitating dialogue and conflict resolution in Lamurde and Guyuk LGAs in partnership with UNDP.</p>
+          <a href="programs.html#peace" class="link-arrow">Read more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+        </div>
+      </article>
+
+      <article class="program-card">
+        <div class="program-card__photo"><img src="assets/img/stock/prog-youth.jpg" alt="Youth development programme" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="program-card__body">
+          <span class="program-card__icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 10 10 14 14 21 6"></polyline><polyline points="14 6 21 6 21 13"></polyline></svg></span>
+          <h3>Youth Development</h3>
+          <p>Investing in leadership, education and economic opportunity for Adamawa's next generation.</p>
+          <a href="programs.html#youth" class="link-arrow">Read more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact" class="bg-dark" aria-label="Our impact" style="position:relative;overflow:hidden">
+  <div class="container reveal" data-reveal="impact" style="position:relative;z-index:1">
+    <div class="section-head">
+      <span class="eyebrow" style="color:var(--blue-200)">Our Impact</span>
+      <h2 style="color:#fff">Where Your Support Goes</h2>
+      <p style="color:rgba(255,255,255,.78)">An illustrative breakdown of programme investment across our current portfolio.</p>
+    </div>
+
+    <div class="impact-grid">
+      <div class="impact-bars">
+        <div>
+          <div class="bar-row__label"><span>WASH</span><span>24%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="24"></div></div>
+        </div>
+        <div>
+          <div class="bar-row__label"><span>Health</span><span>20%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="20"></div></div>
+        </div>
+        <div>
+          <div class="bar-row__label"><span>Education</span><span>18%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="18"></div></div>
+        </div>
+        <div>
+          <div class="bar-row__label"><span>Child Protection</span><span>15%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="15"></div></div>
+        </div>
+        <div>
+          <div class="bar-row__label"><span>Livelihood</span><span>13%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="13"></div></div>
+        </div>
+        <div>
+          <div class="bar-row__label"><span>Peacebuilding</span><span>10%</span></div>
+          <div class="bar-track"><div class="bar-fill" data-width="10"></div></div>
+        </div>
+        <a href="impact.html" class="link-arrow">See our full impact report <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+      </div>
+
+      <div class="impact-card">
+        <div class="impact-card__grid">
+          <div><span class="impact-card__tag">Before</span><p>Families in Gombi walked up to 6km each day to reach the nearest water source.</p></div>
+          <div><span class="impact-card__tag impact-card__tag--after">After</span><p>A solar-powered borehole now serves 1,200 people within 500 metres of home.</p></div>
+        </div>
+        <div class="impact-card__photo"><img src="assets/img/stock/impact-before-after.jpg" alt="Community water access before and after intervention" style="width:100%;height:100%;object-fit:cover"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUCCESS STORIES -->
+<section id="stories" class="bg-base" aria-label="Success stories">
+  <div class="container reveal" data-reveal="stories" style="max-width:1000px">
+    <div class="section-head">
+      <span class="eyebrow">Success Stories</span>
+      <h2>Stories From The Communities We Serve</h2>
+    </div>
+
+    <div class="stories-wrap" id="storiesWrap">
+      <div class="stories-track">
+        <div class="story-slide is-active" data-index="0">
+          <div class="story-slide__photo"><img src="assets/img/stock/story-hadiza.jpg" alt="Hadiza, Gombi LGA" style="width:100%;height:100%;object-fit:cover"></div>
+          <div>
+            <span class="story-slide__quote-mark">"</span>
+            <p>Since the new borehole opened, my daughters spend their mornings in school instead of walking for water. Our whole community has changed.</p>
+            <span class="story-slide__name">Hadiza</span>
+            <span class="story-slide__meta">Gombi LGA · WASH</span>
+            <a href="success-stories.html" class="link-arrow" style="width:fit-content">Read full story <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+          </div>
+        </div>
+        <div class="story-slide" data-index="1">
+          <div class="story-slide__photo"><img src="assets/img/stock/story-musa.jpg" alt="Musa, Hong LGA" style="width:100%;height:100%;object-fit:cover"></div>
+          <div>
+            <span class="story-slide__quote-mark">"</span>
+            <p>The tailoring training gave me a trade of my own. I now train five other young men in my workshop.</p>
+            <span class="story-slide__name">Musa</span>
+            <span class="story-slide__meta">Hong LGA · Livelihood</span>
+            <a href="success-stories.html" class="link-arrow" style="width:fit-content">Read full story <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+          </div>
+        </div>
+        <div class="story-slide" data-index="2">
+          <div class="story-slide__photo"><img src="assets/img/stock/story-zainab.jpg" alt="Zainab, Lamurde LGA" style="width:100%;height:100%;object-fit:cover"></div>
+          <div>
+            <span class="story-slide__quote-mark">"</span>
+            <p>The dialogue sessions helped our two communities put years of conflict behind us. We share the same market again.</p>
+            <span class="story-slide__name">Zainab</span>
+            <span class="story-slide__meta">Lamurde LGA · Peacebuilding</span>
+            <a href="success-stories.html" class="link-arrow" style="width:fit-content">Read full story <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="stories-controls">
+        <button type="button" class="arrow" id="storyPrev" aria-label="Previous story">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <div class="stories-dots" id="storyDots">
+          <button type="button" class="is-active" data-index="0" aria-label="Go to story 1"></button>
+          <button type="button" data-index="1" aria-label="Go to story 2"></button>
+          <button type="button" data-index="2" aria-label="Go to story 3"></button>
+        </div>
+        <button type="button" class="arrow" id="storyNext" aria-label="Next story">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PROJECTS -->
+<section class="bg-raised" aria-label="Featured projects">
+  <div class="container reveal" data-reveal="projects">
+    <div class="section-head">
+      <span class="eyebrow">Featured Projects</span>
+      <h2>Active Projects Across Adamawa State</h2>
+    </div>
+    <div class="cards-grid cards-grid--projects">
+      <article class="tile">
+        <div class="tile__photo"><img src="assets/img/stock/project-water.jpg" alt="Safe Water for Hong & Gombi project" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="tile__body">
+          <span class="tag-pill">Donor · UNICEF</span>
+          <h3>Safe Water for Hong & Gombi</h3>
+          <div class="meta-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12z"></path><circle cx="12" cy="9" r="2.3"></circle></svg>Hong & Gombi LGAs, Adamawa</div>
+          <div class="meta-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="8" y1="3" x2="8" y2="7"></line><line x1="16" y1="3" x2="16" y2="7"></line></svg>2024–2026</div>
+          <div class="progress-row">
+            <div class="progress-row__label"><span>Progress</span><span>68%</span></div>
+            <div class="progress-track"><div class="progress-fill" data-width="68"></div></div>
+          </div>
+          <div class="tile__footer"><span><strong>12,400</strong> beneficiaries</span><a href="projects.html">Learn More →</a></div>
+        </div>
+      </article>
+
+      <article class="tile">
+        <div class="tile__photo"><img src="assets/img/stock/project-peace.jpg" alt="Peace Dialogues in Lamurde & Guyuk project" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="tile__body">
+          <span class="tag-pill">Donor · UNDP</span>
+          <h3>Peace Dialogues in Lamurde & Guyuk</h3>
+          <div class="meta-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12z"></path><circle cx="12" cy="9" r="2.3"></circle></svg>Lamurde & Guyuk LGAs, Adamawa</div>
+          <div class="meta-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="8" y1="3" x2="8" y2="7"></line><line x1="16" y1="3" x2="16" y2="7"></line></svg>2023–2025</div>
+          <div class="progress-row">
+            <div class="progress-row__label"><span>Progress</span><span>82%</span></div>
+            <div class="progress-track"><div class="progress-fill" data-width="82"></div></div>
+          </div>
+          <div class="tile__footer"><span><strong>8,200</strong> beneficiaries</span><a href="projects.html">Learn More →</a></div>
+        </div>
+      </article>
+
+      <article class="tile">
+        <div class="tile__photo"><img src="assets/img/stock/project-protection.jpg" alt="Child Protection Case Management project" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="tile__body">
+          <span class="tag-pill">Donor · UNICEF</span>
+          <h3>Child Protection Case Management</h3>
+          <div class="meta-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12z"></path><circle cx="12" cy="9" r="2.3"></circle></svg>Adamawa State</div>
+          <div class="meta-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line><line x1="8" y1="3" x2="8" y2="7"></line><line x1="16" y1="3" x2="16" y2="7"></line></svg>2025–2027</div>
+          <div class="progress-row">
+            <div class="progress-row__label"><span>Progress</span><span>34%</span></div>
+            <div class="progress-track"><div class="progress-fill" data-width="34"></div></div>
+          </div>
+          <div class="tile__footer"><span><strong>5,600</strong> beneficiaries</span><a href="projects.html">Learn More →</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news" class="bg-base" aria-label="Latest news">
+  <div class="container reveal" data-reveal="news">
+    <div class="section-cta-row">
+      <div class="heads"><span class="eyebrow">Latest News</span><h2>From The Field</h2></div>
+      <a href="news.html" class="link-arrow">Visit our blog <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+    </div>
+    <div class="cards-grid">
+      <article class="tile">
+        <div class="tile__photo"><img src="assets/img/stock/news-wash.jpg" alt="WASH programme news" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="tile__body tile__body--news">
+          <span class="tag-pill">WASH</span>
+          <h3>SRF Completes New Solar Borehole in Gombi LGA</h3>
+          <div class="news-meta"><span>Jun 2026</span><span>·</span><span>3 min read</span></div>
+          <a href="news.html" class="link-arrow">Read more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+        </div>
+      </article>
+      <article class="tile">
+        <div class="tile__photo"><img src="assets/img/stock/news-peace.jpg" alt="Peacebuilding programme news" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="tile__body tile__body--news">
+          <span class="tag-pill">Peacebuilding</span>
+          <h3>Marking A Year Of Peace Dialogues In Lamurde</h3>
+          <div class="news-meta"><span>May 2026</span><span>·</span><span>4 min read</span></div>
+          <a href="news.html" class="link-arrow">Read more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+        </div>
+      </article>
+      <article class="tile">
+        <div class="tile__photo"><img src="assets/img/stock/news-protection.jpg" alt="Child protection programme news" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="tile__body tile__body--news">
+          <span class="tag-pill">Protection</span>
+          <h3>World Refugee Day: Standing With Displaced Families</h3>
+          <div class="news-meta"><span>Jun 2026</span><span>·</span><span>5 min read</span></div>
+          <a href="news.html" class="link-arrow">Read more <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="bg-raised" aria-label="Gallery">
+  <div class="container reveal" data-reveal="gallery">
+    <div class="section-head" style="margin-bottom:32px">
+      <span class="eyebrow">Gallery</span>
+      <h2>Moments From Our Work</h2>
+    </div>
+    <div class="gallery-filters" id="galleryFilters">
+      <button type="button" class="is-active" data-cat="All">All</button>
+      <button type="button" data-cat="WASH">WASH</button>
+      <button type="button" data-cat="Education">Education</button>
+      <button type="button" data-cat="Peacebuilding">Peacebuilding</button>
+      <button type="button" data-cat="Health">Health</button>
+      <button type="button" data-cat="Community">Community</button>
+      <button type="button" data-cat="Youth">Youth</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item" data-cat="WASH"><img src="assets/img/stock/gallery-wash.jpg" alt="WASH programme" style="width:100%;height:100%;object-fit:cover"><span class="cat-badge">WASH</span></div>
+      <div class="gallery-item" data-cat="Education"><img src="assets/img/stock/gallery-education.jpg" alt="Education programme" style="width:100%;height:100%;object-fit:cover"><span class="cat-badge">Education</span></div>
+      <div class="gallery-item" data-cat="Peacebuilding"><img src="assets/img/stock/gallery-peace.jpg" alt="Peacebuilding programme" style="width:100%;height:100%;object-fit:cover"><span class="cat-badge">Peacebuilding</span></div>
+      <div class="gallery-item" data-cat="Health"><img src="assets/img/stock/gallery-health.jpg" alt="Health programme" style="width:100%;height:100%;object-fit:cover"><span class="cat-badge">Health</span></div>
+      <div class="gallery-item" data-cat="Community"><img src="assets/img/stock/gallery-community.jpg" alt="Community outreach" style="width:100%;height:100%;object-fit:cover"><span class="cat-badge">Community</span></div>
+      <div class="gallery-item" data-cat="Youth"><img src="assets/img/stock/gallery-youth.jpg" alt="Youth development programme" style="width:100%;height:100%;object-fit:cover"><span class="cat-badge">Youth</span></div>
+    </div>
+    <div class="gallery-cta">
+      <a href="gallery.html" class="link-arrow" style="justify-content:center;display:inline-flex">View full gallery <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="bg-base" aria-label="Partners and donors" style="padding:90px 24px;overflow:hidden">
+  <div class="container reveal" data-reveal="partners">
+    <div class="partners-head">
+      <span class="eyebrow">Our Partners</span>
+      <h2>Trusted By Organizations Committed To Change</h2>
+    </div>
+    <div class="marquee-mask">
+      <div class="marquee-track">
+        <span>UNICEF</span><span>UNDP</span><span>Adamawa State Government</span><span>National Health Fund</span><span>HARAF</span>
+        <span>UNICEF</span><span>UNDP</span><span>Adamawa State Government</span><span>National Health Fund</span><span>HARAF</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GET INVOLVED -->
+<section id="involved" class="bg-raised" aria-label="Get involved">
+  <div class="container reveal" data-reveal="involved">
+    <div class="section-head">
+      <span class="eyebrow">Get Involved</span>
+      <h2>There Are Many Ways To Stand With Us</h2>
+    </div>
+    <div class="involved-grid">
+      <div class="involved-card"><h3>Volunteer</h3><p>Give your time and skills to programmes across Adamawa State.</p><a href="get-involved.html" class="link-arrow">Apply to volunteer <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div>
+      <div class="involved-card"><h3>Donate</h3><p>Fund clean water, protection and education for families in need.</p><a href="#donate" class="link-arrow">Give now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div>
+      <div class="involved-card"><h3>Partner With Us</h3><p>Institutional and corporate partnerships that scale impact.</p><a href="get-involved.html" class="link-arrow">Start a partnership <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div>
+      <div class="involved-card"><h3>Become an Ambassador</h3><p>Champion our mission in your community or network.</p><a href="get-involved.html" class="link-arrow">Join as ambassador <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div>
+      <div class="involved-card"><h3>Careers</h3><p>Build a career in humanitarian and development work.</p><a href="careers.html" class="link-arrow">View openings <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div>
+      <div class="involved-card"><h3>Internships</h3><p>Hands-on experience for students and early-career professionals.</p><a href="careers.html" class="link-arrow">Explore internships <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section id="donate" class="bg-base" aria-label="Donate">
+  <div class="container reveal" data-reveal="donate" style="max-width:1100px">
+    <div class="donate-card">
+      <div class="donate-card__aside">
+        <span class="eyebrow">Make A Difference</span>
+        <h2>Fund Real Change In Real Communities</h2>
+        <p>Every donation directly funds clean water, healthcare, education and protection for families across Adamawa State.</p>
+        <div class="secure-line"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Secure, encrypted checkout</div>
+        <div class="pay-badges"><span>Paystack</span><span>Flutterwave</span><span>Stripe</span><span>Visa / Mastercard</span></div>
+      </div>
+
+      <div class="donate-card__form">
+        <div class="donation-thanks" id="donationThanks">
+          <span class="thanks-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+          <h3>Thank you for your generosity!</h3>
+          <p>This is a preview of our donation experience — live payment processing via Paystack / Flutterwave connects at launch. We'll be in touch soon.</p>
+          <button type="button" class="btn btn--outline btn--md" id="donateAgain">Make another donation</button>
+        </div>
+
+        <form class="donation-form" id="donationForm">
+          <div class="pill-toggle" id="freqToggle">
+            <button type="button" class="is-active" data-freq="once">One-time</button>
+            <button type="button" data-freq="monthly">Monthly</button>
+          </div>
+
+          <div>
+            <div class="amount-head">
+              <span>Choose an amount</span>
+              <div class="currency-toggle" id="currencyToggle">
+                <button type="button" class="is-active" data-currency="NGN">₦ NGN</button>
+                <button type="button" data-currency="USD">$ USD</button>
+              </div>
+            </div>
+            <div class="amounts-grid" id="amountsGrid"></div>
+          </div>
+
+          <div class="field">
+            <label for="customAmount">Or enter a custom amount</label>
+            <input type="text" inputmode="numeric" class="input" id="customAmount" placeholder="Enter amount">
+          </div>
+
+          <p class="impact-line" id="impactLine">Every gift helps us reach more families in need.</p>
+
+          <button type="submit" class="btn btn--primary btn--lg btn--block" id="donateSubmitBtn">Donate ₦5,000 Now</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="bg-raised" aria-label="Frequently asked questions">
+  <div class="container reveal" data-reveal="faq" style="max-width:800px">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Common Questions</h2>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item is-open">
+        <button type="button" class="faq-item__q"><span>Is Sorasun Foundation a registered organization?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+        <div class="faq-item__a"><div class="faq-item__a-inner"><p>Yes. SRF is a registered non-governmental, non-profit, non-political organization founded in 2020 and headquartered in Yola, Adamawa State, Nigeria.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-item__q"><span>How do you make sure my donation reaches the community?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+        <div class="faq-item__a"><div class="faq-item__a-inner"><p>Every programme follows strict financial controls, partner reporting requirements, and regular monitoring visits to the communities we serve.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-item__q"><span>Can I volunteer if I don't live in Adamawa State?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+        <div class="faq-item__a"><div class="faq-item__a-inner"><p>Yes — alongside our field teams, we welcome remote volunteers for advocacy, communications, fundraising and research support.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-item__q"><span>Who funds Sorasun Foundation's work?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+        <div class="faq-item__a"><div class="faq-item__a-inner"><p>Our programmes are supported by partners including UNICEF, UNDP and the Adamawa State Government, together with individual donors like you.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-item__q"><span>Do you work outside Adamawa State?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+        <div class="faq-item__a"><div class="faq-item__a-inner"><p>Our programmes are currently concentrated in Adamawa State, with plans to expand across Northeast Nigeria as funding and partnerships grow.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-item__q"><span>How can my organization partner with SRF?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+        <div class="faq-item__a"><div class="faq-item__a-inner"><p>Tell us more through the Partner With Us option above — our partnerships team responds within five working days.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="bg-dark" aria-label="Contact us" style="padding:100px 24px">
+  <div class="contact-inner reveal" data-reveal="contact">
+    <span class="eyebrow">Get In Touch</span>
+    <h2>We'd Love To Hear From You</h2>
+    <p>Reach out about programmes, partnerships, media enquiries — or just to say hello.</p>
+
+    <div class="contact-pills">
+      <div class="contact-pill"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12z"></path><circle cx="12" cy="9" r="2.3"></circle></svg>Jimeta-Yola, Adamawa State, Nigeria</div>
+      <a href="tel:+2348000000000" class="contact-pill"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.4 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"></path></svg>+234 800 000 0000</a>
+      <a href="mailto:info@sorasunfoundation.org" class="contact-pill"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><polyline points="2 6 12 13 22 6"></polyline></svg>info@sorasunfoundation.org</a>
+      <a href="https://wa.me/2348000000000" class="contact-pill contact-pill--solid"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-4-1L3 20l1-5.5a8.4 8.4 0 0 1-1-4A8.5 8.5 0 1 1 21 11.5z"></path></svg>WhatsApp Us</a>
+    </div>
+
+    <a href="contact.html" class="link-arrow">Visit our Contact page for office hours & map <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand__row">
+          <span class="brand__mark"><img src="assets/img/logo-mark.svg" alt="Sorasun Foundation"></span>
+          <span class="brand__name">Sorasun Foundation</span>
+        </div>
+        <p>A non-governmental, non-profit organization founded in 2020, delivering humanitarian and development programmes across Adamawa State, Nigeria.</p>
+        <div class="social-row">
+          <a href="https://instagram.com/sorasun_foundation" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4.5"></circle><circle cx="17.2" cy="6.8" r="1"></circle></svg></a>
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="X"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="4" x2="20" y2="20"></line><line x1="20" y1="4" x2="4" y2="20"></line></svg></a>
+          <a href="#" aria-label="LinkedIn" style="font-size:12px">in</a>
+          <a href="#" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="3"></rect><polygon points="10 9 15 12 10 15" fill="currentColor" stroke="none"></polygon></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <span class="head">Quick Links</span>
+        <a href="about.html">About Us</a>
+        <a href="#impact">Our Impact</a>
+        <a href="success-stories.html">Success Stories</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="news.html">News</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="footer-col">
+        <span class="head">Get Involved</span>
+        <a href="get-involved.html">Volunteer</a>
+        <a href="#donate">Donate</a>
+        <a href="get-involved.html">Partner With Us</a>
+        <a href="careers.html">Careers</a>
+        <a href="careers.html">Internships</a>
+      </div>
+
+      <div class="footer-col">
+        <span class="head">Stay Updated</span>
+        <p style="margin:0;color:var(--color-text-muted);font-size:var(--text-sm);line-height:var(--leading-snug)">Get programme updates and impact stories in your inbox.</p>
+        <p class="newsletter-msg" id="newsletterMsg">Subscribed! Thank you for joining us.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" required class="input" id="newsletterEmail" placeholder="Your email address">
+          <button type="submit" class="btn btn--primary btn--md btn--block">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Sorasun Foundation. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING CONTROLS -->
+<a href="#donate" aria-label="Donate now" class="fab-donate">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 20.3l-1.4-1.3C5.4 14.6 2 11.5 2 7.7 2 4.6 4.4 2 7.5 2c1.7 0 3.4.8 4.5 2.1C13.1 2.8 14.8 2 16.5 2 19.6 2 22 4.6 22 7.7c0 3.8-3.4 6.9-8.6 11.3L12 20.3z"></path></svg>
+  Donate
+</a>
+<a href="#top" aria-label="Back to top" class="fab-top" id="backToTop">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+</a>
+
+<script src="js/main.js"></script>
+</body>
+</html>

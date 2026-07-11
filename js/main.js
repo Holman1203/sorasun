@@ -1,0 +1,347 @@
+(function () {
+  'use strict';
+
+  var root = document.body;
+
+  /* ---------- Theme ---------- */
+  var themeToggle = document.getElementById('themeToggle');
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    try { window.localStorage.setItem('srf-theme', theme); } catch (e) {}
+  }
+  (function initTheme() {
+    var saved = null;
+    try { saved = window.localStorage.getItem('srf-theme'); } catch (e) {}
+    if (saved === 'light' || saved === 'dark') applyTheme(saved);
+  })();
+  themeToggle.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+  });
+
+  /* ---------- Hero slider (three thematic areas) ---------- */
+  var heroSlider = document.getElementById('heroSlider');
+  if (heroSlider) {
+    var heroSlides = heroSlider.querySelectorAll('.hero-slide');
+    var heroDots = document.querySelectorAll('#heroDots button');
+    var heroIndex = 0;
+    var heroTimer = null;
+
+    function showHero(i) {
+      heroIndex = (i + heroSlides.length) % heroSlides.length;
+      heroSlides.forEach(function (s, idx) { s.classList.toggle('is-active', idx === heroIndex); });
+      heroDots.forEach(function (d, idx) { d.classList.toggle('is-active', idx === heroIndex); });
+    }
+    function startHeroAutoplay() {
+      stopHeroAutoplay();
+      heroTimer = setInterval(function () { showHero(heroIndex + 1); }, 7000);
+    }
+    function stopHeroAutoplay() { if (heroTimer) clearInterval(heroTimer); }
+
+    heroDots.forEach(function (d, idx) { d.addEventListener('click', function () { showHero(idx); startHeroAutoplay(); }); });
+    heroSlider.addEventListener('mouseenter', stopHeroAutoplay);
+    heroSlider.addEventListener('mouseleave', startHeroAutoplay);
+    startHeroAutoplay();
+  }
+
+  /* ---------- Loader ---------- */
+  var loader = document.getElementById('loader');
+  var loaderBar = document.getElementById('loaderBar');
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () { loader.classList.add('is-fading'); });
+  });
+  setTimeout(function () { loader.style.display = 'none'; }, 1400);
+
+  /* ---------- Header scroll state ---------- */
+  var header = document.getElementById('siteHeader');
+  var backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY || window.pageYOffset || 0;
+    header.classList.toggle('is-scrolled', y > 30);
+    backToTop.classList.toggle('is-visible', y > 700);
+  }, { passive: true });
+
+  /* ---------- Nav dropdowns (desktop hover) ---------- */
+  ['whoWeAreDropdown', 'whatWeDoDropdown', 'highlightDropdown', 'involvedDropdown'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('mouseenter', function () { el.classList.add('is-open'); });
+    el.addEventListener('mouseleave', function () { el.classList.remove('is-open'); });
+  });
+
+  /* ---------- Search ---------- */
+  var searchToggle = document.getElementById('searchToggle');
+  var searchBar = document.getElementById('searchBar');
+  var searchInput = document.getElementById('searchInput');
+  var searchResults = document.getElementById('searchResults');
+  var onIndex = /(^|\/)(index\.html)?$/.test(window.location.pathname);
+  function homeAnchor(hash) { return onIndex ? hash : 'index.html' + hash; }
+  var searchIndex = [
+    { name: 'Health Programme', anchor: homeAnchor('#programs') }, { name: 'Education Programme', anchor: homeAnchor('#programs') },
+    { name: 'Nutrition Programme', anchor: homeAnchor('#programs') }, { name: 'WASH Programme', anchor: homeAnchor('#programs') },
+    { name: 'Livelihood Programme', anchor: homeAnchor('#programs') }, { name: 'Child Protection', anchor: homeAnchor('#programs') },
+    { name: 'Peacebuilding', anchor: homeAnchor('#programs') }, { name: 'Youth Development', anchor: homeAnchor('#programs') },
+    { name: 'Donate', anchor: homeAnchor('#donate') }, { name: 'Volunteer', anchor: homeAnchor('#involved') },
+    { name: 'Our Impact', anchor: homeAnchor('#impact') }, { name: 'Success Stories', anchor: homeAnchor('#stories') },
+    { name: 'Contact Us', anchor: homeAnchor('#contact') }, { name: 'FAQ', anchor: homeAnchor('#faq') },
+    { name: 'About Us', anchor: 'about.html' }, { name: 'Mission', anchor: 'about.html#mission' },
+    { name: 'Vision and Core Value', anchor: 'about.html#vision' }, { name: 'Our Team', anchor: 'about.html#team' },
+  ];
+  searchToggle.addEventListener('click', function () {
+    var open = searchBar.classList.toggle('is-open');
+    searchInput.value = '';
+    renderSearchResults('');
+    if (open) searchInput.focus();
+  });
+  function renderSearchResults(query) {
+    var q = query.trim().toLowerCase();
+    searchResults.innerHTML = '';
+    if (q.length < 2) { searchResults.classList.remove('has-results'); return; }
+    var matches = searchIndex.filter(function (r) { return r.name.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+    if (!matches.length) { searchResults.classList.remove('has-results'); return; }
+    matches.forEach(function (r) {
+      var a = document.createElement('a');
+      a.href = r.anchor;
+      a.textContent = r.name;
+      a.addEventListener('click', function () { searchBar.classList.remove('is-open'); });
+      searchResults.appendChild(a);
+    });
+    searchResults.classList.add('has-results');
+  }
+  searchInput.addEventListener('input', function () { renderSearchResults(searchInput.value); });
+
+  /* ---------- Mobile drawer ---------- */
+  var menuToggle = document.getElementById('menuToggle');
+  var drawer = document.getElementById('drawer');
+  var drawerScrim = document.getElementById('drawerScrim');
+  var drawerClose = document.getElementById('drawerClose');
+  function openDrawer() { drawer.classList.add('is-open'); drawerScrim.classList.add('is-open'); }
+  function closeDrawer() { drawer.classList.remove('is-open'); drawerScrim.classList.remove('is-open'); }
+  menuToggle.addEventListener('click', openDrawer);
+  drawerClose.addEventListener('click', closeDrawer);
+  drawerScrim.addEventListener('click', closeDrawer);
+  drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeDrawer); });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth >= 960) closeDrawer();
+  });
+
+  /* ---------- Scroll reveal ---------- */
+  var revealEls = document.querySelectorAll('[data-reveal]');
+  var statsAnimated = false;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        var id = entry.target.getAttribute('data-reveal');
+        if (id === 'stats' && !statsAnimated) { statsAnimated = true; animateStats(); }
+        if (id === 'impact') animateBars(document.querySelectorAll('#impact .bar-fill'));
+        if (id === 'projects') animateBars(document.querySelectorAll('.progress-fill'));
+      }
+    });
+  }, { threshold: 0.2 });
+  revealEls.forEach(function (el) { observer.observe(el); });
+
+  function animateBars(bars) {
+    bars.forEach(function (bar) {
+      var target = bar.getAttribute('data-width');
+      requestAnimationFrame(function () { bar.style.width = target + '%'; });
+    });
+  }
+
+  function animateStats() {
+    var stats = document.querySelectorAll('.stat__num');
+    var duration = 1500;
+    var start = performance.now();
+    function tick(now) {
+      var t = Math.min(1, (now - start) / duration);
+      var eased = 1 - Math.pow(1 - t, 3);
+      stats.forEach(function (el) {
+        var target = parseInt(el.getAttribute('data-target'), 10);
+        var suffix = el.getAttribute('data-suffix') || '';
+        var val = Math.round(target * eased);
+        el.textContent = val.toLocaleString('en-US') + suffix;
+      });
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- Success stories carousel ---------- */
+  var storiesWrap = document.getElementById('storiesWrap');
+  if (storiesWrap) {
+    var slides = document.querySelectorAll('.story-slide');
+    var dots = document.querySelectorAll('#storyDots button');
+    var storyIndex = 0;
+    var storyTimer = null;
+
+    var showStory = function (i) {
+      storyIndex = (i + slides.length) % slides.length;
+      slides.forEach(function (s, idx) { s.classList.toggle('is-active', idx === storyIndex); });
+      dots.forEach(function (d, idx) { d.classList.toggle('is-active', idx === storyIndex); });
+    };
+    var startAutoplay = function () {
+      stopAutoplay();
+      storyTimer = setInterval(function () { showStory(storyIndex + 1); }, 6500);
+    };
+    var stopAutoplay = function () { if (storyTimer) clearInterval(storyTimer); };
+
+    document.getElementById('storyPrev').addEventListener('click', function () { showStory(storyIndex - 1); startAutoplay(); });
+    document.getElementById('storyNext').addEventListener('click', function () { showStory(storyIndex + 1); startAutoplay(); });
+    dots.forEach(function (d, idx) { d.addEventListener('click', function () { showStory(idx); startAutoplay(); }); });
+    storiesWrap.addEventListener('mouseenter', stopAutoplay);
+    storiesWrap.addEventListener('mouseleave', startAutoplay);
+    startAutoplay();
+  }
+
+  /* ---------- Gallery filter ---------- */
+  var galleryFilters = document.querySelectorAll('#galleryFilters button');
+  var galleryItems = document.querySelectorAll('#galleryGrid .gallery-item');
+  galleryFilters.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      galleryFilters.forEach(function (b) { b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      var cat = btn.getAttribute('data-cat');
+      galleryItems.forEach(function (item) {
+        item.style.display = (cat === 'All' || item.getAttribute('data-cat') === cat) ? '' : 'none';
+      });
+    });
+  });
+
+  /* ---------- FAQ accordion ---------- */
+  document.querySelectorAll('.faq-item__q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.closest('.faq-item');
+      var wasOpen = item.classList.contains('is-open');
+      document.querySelectorAll('.faq-item').forEach(function (i) { i.classList.remove('is-open'); });
+      if (!wasOpen) item.classList.add('is-open');
+    });
+  });
+
+  /* ---------- Donation form ---------- */
+  var amountsGrid = document.getElementById('amountsGrid');
+  if (amountsGrid) {
+  var donationPresets = { NGN: [2500, 5000, 15000, 50000], USD: [5, 10, 30, 100] };
+  var donationImpactText = [
+    'Provides a hygiene kit for one family.',
+    'Supports two weeks of nutrition care for a malnourished child.',
+    'Supplies a classroom with learning materials.',
+    'Funds a water quality test for a community borehole.',
+  ];
+  var donationState = { freq: 'once', currency: 'NGN', amountIdx: 1, custom: '' };
+
+  var customAmount = document.getElementById('customAmount');
+  var impactLine = document.getElementById('impactLine');
+  var donateSubmitBtn = document.getElementById('donateSubmitBtn');
+
+  function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+  function symbol() { return donationState.currency === 'NGN' ? '₦' : '$'; }
+
+  function renderAmounts() {
+    var presets = donationPresets[donationState.currency];
+    amountsGrid.innerHTML = '';
+    presets.forEach(function (amt, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = symbol() + fmt(amt);
+      if (donationState.amountIdx === i) btn.classList.add('is-active');
+      btn.addEventListener('click', function () {
+        donationState.amountIdx = i;
+        donationState.custom = '';
+        customAmount.value = '';
+        renderAmounts();
+        renderImpact();
+      });
+      amountsGrid.appendChild(btn);
+    });
+  }
+
+  function renderImpact() {
+    var presets = donationPresets[donationState.currency];
+    var selectedAmount = donationState.amountIdx >= 0 ? presets[donationState.amountIdx] : (parseInt(donationState.custom, 10) || 0);
+    impactLine.textContent = donationState.amountIdx >= 0 ? donationImpactText[donationState.amountIdx] : 'Every gift helps us reach more families in need.';
+    donateSubmitBtn.textContent = 'Donate ' + symbol() + fmt(selectedAmount) + ' ' + (donationState.freq === 'monthly' ? '/ Month' : 'Now');
+  }
+
+  document.getElementById('freqToggle').querySelectorAll('button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      donationState.freq = btn.getAttribute('data-freq');
+      document.getElementById('freqToggle').querySelectorAll('button').forEach(function (b) { b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      renderImpact();
+    });
+  });
+
+  document.getElementById('currencyToggle').querySelectorAll('button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      donationState.currency = btn.getAttribute('data-currency');
+      donationState.amountIdx = 1;
+      donationState.custom = '';
+      customAmount.value = '';
+      document.getElementById('currencyToggle').querySelectorAll('button').forEach(function (b) { b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      renderAmounts();
+      renderImpact();
+    });
+  });
+
+  customAmount.addEventListener('input', function () {
+    customAmount.value = customAmount.value.replace(/[^0-9]/g, '');
+    donationState.custom = customAmount.value;
+    donationState.amountIdx = -1;
+    amountsGrid.querySelectorAll('button').forEach(function (b) { b.classList.remove('is-active'); });
+    renderImpact();
+  });
+
+  renderAmounts();
+  renderImpact();
+
+  var donationForm = document.getElementById('donationForm');
+  var donationThanks = document.getElementById('donationThanks');
+  donationForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    donationForm.classList.add('is-hidden');
+    donationThanks.classList.add('is-active');
+  });
+  document.getElementById('donateAgain').addEventListener('click', function () {
+    donationForm.classList.remove('is-hidden');
+    donationThanks.classList.remove('is-active');
+    donationState = { freq: 'once', currency: 'NGN', amountIdx: 1, custom: '' };
+    customAmount.value = '';
+    document.getElementById('freqToggle').querySelectorAll('button').forEach(function (b, i) { b.classList.toggle('is-active', i === 0); });
+    document.getElementById('currencyToggle').querySelectorAll('button').forEach(function (b, i) { b.classList.toggle('is-active', i === 0); });
+    renderAmounts();
+    renderImpact();
+  });
+  }
+
+  /* ---------- Newsletter ---------- */
+  var newsletterForm = document.getElementById('newsletterForm');
+  var newsletterMsg = document.getElementById('newsletterMsg');
+  newsletterForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = document.getElementById('newsletterEmail').value;
+    if (email) {
+      newsletterForm.classList.add('is-hidden');
+      newsletterMsg.classList.add('is-active');
+    }
+  });
+
+  /* ---------- Contact form ---------- */
+  var contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    var contactThanks = document.getElementById('contactThanks');
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      contactForm.classList.add('is-hidden');
+      contactThanks.classList.add('is-active');
+    });
+    var contactAgain = document.getElementById('contactAgain');
+    if (contactAgain) {
+      contactAgain.addEventListener('click', function () {
+        contactForm.reset();
+        contactForm.classList.remove('is-hidden');
+        contactThanks.classList.remove('is-active');
+      });
+    }
+  }
+})();

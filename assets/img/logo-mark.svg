@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Sorasun Foundation logo">
+  <circle cx="100" cy="100" r="100" fill="#1d6fb4"/>
+
+  <!-- sun rays: fanned spikes, longest at upper-left tapering to shorter at right -->
+  <g stroke="#ffffff" stroke-linecap="round">
+    <line x1="99" y1="38" x2="85" y2="15" stroke-width="5"/>
+    <line x1="105" y1="36" x2="98" y2="8" stroke-width="5.4"/>
+    <line x1="111" y1="35" x2="112" y2="10" stroke-width="5.4"/>
+    <line x1="116" y1="36" x2="124" y2="14" stroke-width="5"/>
+    <line x1="123" y1="40" x2="138" y2="22" stroke-width="4.4"/>
+    <line x1="128" y1="46" x2="146" y2="36" stroke-width="3.8"/>
+    <line x1="130" y1="52" x2="148" y2="50" stroke-width="3.2"/>
+    <line x1="130" y1="59" x2="144" y2="62" stroke-width="2.8"/>
+  </g>
+
+  <!-- sun disc: concentric rings -->
+  <circle cx="110" cy="55" r="20" fill="none" stroke="#ffffff" stroke-width="2.8"/>
+  <circle cx="110" cy="55" r="13" fill="none" stroke="#ffffff" stroke-width="1.8" opacity=".75"/>
+  <circle cx="110" cy="55" r="6.5" fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".55"/>
+
+  <!-- open, cupping hand: palm + four fingers + thumb -->
+  <g fill="#ffffff">
+    <ellipse cx="102" cy="109" rx="36" ry="15"/>
+    <ellipse cx="73" cy="95" rx="7" ry="16"/>
+    <ellipse cx="89" cy="87" rx="7.5" ry="19"/>
+    <ellipse cx="106" cy="84" rx="7.5" ry="21"/>
+    <ellipse cx="122" cy="88" rx="7" ry="18"/>
+    <ellipse cx="63" cy="106" rx="9.5" ry="13" transform="rotate(-32 63 106)"/>
+  </g>
+
+  <!-- globe: grid, decorative side rings, and world-map silhouette (upper half only) -->
+  <defs>
+    <clipPath id="srfGlobeClip">
+      <circle cx="100" cy="148" r="42"/>
+    </clipPath>
+  </defs>
+
+  <path d="M58 122 A50 60 0 0 0 58 176" fill="none" stroke="#ffffff" stroke-width="2.4" opacity=".85"/>
+  <path d="M142 122 A50 60 0 0 1 142 176" fill="none" stroke="#ffffff" stroke-width="2.4" opacity=".85"/>
+
+  <g clip-path="url(#srfGlobeClip)">
+    <line x1="58" y1="148" x2="142" y2="148" stroke="#ffffff" stroke-width="1.6" opacity=".9"/>
+    <line x1="100" y1="106" x2="100" y2="190" stroke="#ffffff" stroke-width="1.4" opacity=".9"/>
+    <line x1="70" y1="118" x2="130" y2="178" stroke="#ffffff" stroke-width="1.2" opacity=".65"/>
+    <line x1="130" y1="118" x2="70" y2="178" stroke="#ffffff" stroke-width="1.2" opacity=".65"/>
+
+    <path d="M68 120 C74 115 84 114 89 119 C93 123 90 129 83 130 C76 131 66 127 68 120 Z" fill="#ffffff" opacity=".95"/>
+    <path d="M96 118 C102 116 108 120 108 128 C108 136 104 142 98 143 C93 143 91 136 92 128 C93 122 93 120 96 118 Z" fill="#ffffff" opacity=".95"/>
+    <path d="M114 116 C122 113 132 117 134 123 C136 129 129 133 122 131 C117 129 113 124 114 116 Z" fill="#ffffff" opacity=".95"/>
+    <path d="M126 138 C131 136 136 139 135 144 C134 148 128 149 125 145 C123 142 124 140 126 138 Z" fill="#ffffff" opacity=".95"/>
+  </g>
+
+  <circle cx="100" cy="148" r="42" fill="none" stroke="#ffffff" stroke-width="3"/>
+
+  <text x="100" y="179" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="30" fill="#ffffff" letter-spacing="1">SRF</text>
+</svg>
