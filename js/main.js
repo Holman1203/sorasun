@@ -24,6 +24,9 @@
   if (heroSlider) {
     var heroSlides = heroSlider.querySelectorAll('.hero-slide');
     var heroDots = document.querySelectorAll('#heroDots button');
+    var heroIndexEls = document.querySelectorAll('#heroIndex span');
+    var heroPrev = document.getElementById('heroPrev');
+    var heroNext = document.getElementById('heroNext');
     var heroIndex = 0;
     var heroTimer = null;
 
@@ -31,6 +34,7 @@
       heroIndex = (i + heroSlides.length) % heroSlides.length;
       heroSlides.forEach(function (s, idx) { s.classList.toggle('is-active', idx === heroIndex); });
       heroDots.forEach(function (d, idx) { d.classList.toggle('is-active', idx === heroIndex); });
+      heroIndexEls.forEach(function (s, idx) { s.classList.toggle('is-active', idx === heroIndex); });
     }
     function startHeroAutoplay() {
       stopHeroAutoplay();
@@ -39,6 +43,8 @@
     function stopHeroAutoplay() { if (heroTimer) clearInterval(heroTimer); }
 
     heroDots.forEach(function (d, idx) { d.addEventListener('click', function () { showHero(idx); startHeroAutoplay(); }); });
+    if (heroPrev) heroPrev.addEventListener('click', function () { showHero(heroIndex - 1); startHeroAutoplay(); });
+    if (heroNext) heroNext.addEventListener('click', function () { showHero(heroIndex + 1); startHeroAutoplay(); });
     heroSlider.addEventListener('mouseenter', stopHeroAutoplay);
     heroSlider.addEventListener('mouseleave', startHeroAutoplay);
     startHeroAutoplay();
@@ -149,7 +155,7 @@
   }
 
   function animateStats() {
-    var stats = document.querySelectorAll('.stat__num');
+    var stats = document.querySelectorAll('.stat__num, .stat-band__num');
     var duration = 1500;
     var start = performance.now();
     function tick(now) {
@@ -217,102 +223,227 @@
     });
   });
 
-  /* ---------- Donation form ---------- */
-  var amountsGrid = document.getElementById('amountsGrid');
-  if (amountsGrid) {
-  var donationPresets = { NGN: [2500, 5000, 15000, 50000], USD: [5, 10, 30, 100] };
-  var donationImpactText = [
-    'Provides a hygiene kit for one family.',
-    'Supports two weeks of nutrition care for a malnourished child.',
-    'Supplies a classroom with learning materials.',
-    'Funds a water quality test for a community borehole.',
-  ];
-  var donationState = { freq: 'once', currency: 'NGN', amountIdx: 1, custom: '' };
+  /* ---------- Donate modal (multi-step, site-wide) ---------- */
+  (function () {
+    var state = { step: 1, presetIdx: 1, custom: '', useCustom: false, freq: null, name: '', email: '', honor: '', anon: false };
+    var PRESETS = [2000, 5000, 10000, 25000];
+    var IMPACT = [
+      'Packs a hygiene kit for one family.',
+      'Supports two weeks of nutrition care for a malnourished child.',
+      'Supplies a classroom with learning materials.',
+      'Funds a water quality test for a community borehole.',
+    ];
 
-  var customAmount = document.getElementById('customAmount');
-  var impactLine = document.getElementById('impactLine');
-  var donateSubmitBtn = document.getElementById('donateSubmitBtn');
+    var tpl = '' +
+      '<div class="donate-modal-overlay" id="donateModalOverlay">' +
+        '<div class="donate-modal" id="donateModal">' +
+          '<div class="donate-modal__head">' +
+            '<div class="donate-modal__brand"><img src="assets/img/logo-mark.png" alt="Sorasun Foundation"><span>Support Our Mission</span></div>' +
+            '<button type="button" class="donate-modal__close" id="dmClose" aria-label="Close donate dialog"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>' +
+          '</div>' +
+          '<div class="donate-modal__progress" id="dmProgress"><span class="donate-modal__seg" id="dmSeg1"></span><span class="donate-modal__seg" id="dmSeg2"></span><span class="donate-modal__seg" id="dmSeg3"></span></div>' +
+          '<div class="donate-modal__steplabels" id="dmStepLabels"><span id="dmLab1">AMOUNT</span><span id="dmLab2">FREQUENCY</span><span id="dmLab3">DETAILS</span></div>' +
+          '<div class="donate-modal__step" id="dmStep1">' +
+            '<h3>Choose your gift</h3>' +
+            '<div class="donate-modal__presets" id="dmPresets"></div>' +
+            '<div class="field"><label for="dmCustomAmount">Or enter another amount</label><div style="position:relative">' +
+              '<span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:600;color:var(--color-text-subtle)">₦</span>' +
+              '<input class="input" id="dmCustomAmount" type="text" inputmode="numeric" placeholder="0.00" style="padding-left:30px">' +
+            '</div></div>' +
+            '<p class="donate-modal__impact" id="dmImpactLine1"></p>' +
+            '<button type="button" class="btn btn--primary btn--lg btn--block" id="dmNext1">Choose an amount</button>' +
+          '</div>' +
+          '<div class="donate-modal__step" id="dmStep2" style="display:none">' +
+            '<h3>How often?</h3>' +
+            '<div class="donate-modal__freq">' +
+              '<button type="button" class="donate-modal__freq-opt" id="dmOnce"><strong>One-time</strong><span>A single gift, right where it&rsquo;s needed today.</span></button>' +
+              '<button type="button" class="donate-modal__freq-opt" id="dmMonthly"><span class="donate-modal__badge">MOST IMPACT</span><strong>Monthly</strong><span>Steady support we can plan programmes around.</span></button>' +
+            '</div>' +
+            '<p class="donate-modal__impact" id="dmFreqLine"></p>' +
+            '<div class="donate-modal__actions"><button type="button" class="btn btn--outline btn--lg" id="dmBack2">Back</button><div class="btn--flex"><button type="button" class="btn btn--primary btn--lg btn--block" id="dmNext2">Continue</button></div></div>' +
+          '</div>' +
+          '<div class="donate-modal__step" id="dmStep3" style="display:none">' +
+            '<h3>Your details</h3>' +
+            '<div class="field"><label for="dmName">Full name</label><input class="input" id="dmName" type="text" placeholder="Your full name"></div>' +
+            '<div class="field"><label for="dmEmail">Email</label><input class="input" id="dmEmail" type="email" placeholder="you@example.com"></div>' +
+            '<div class="field"><label for="dmHonor">Dedicate this gift (optional)</label><input class="input" id="dmHonor" type="text" placeholder="In honor of&hellip;"></div>' +
+            '<label class="donate-modal__check"><input type="checkbox" id="dmAnon"><span>Keep my gift anonymous</span></label>' +
+            '<div class="donate-modal__actions"><button type="button" class="btn btn--outline btn--lg" id="dmBack3">Back</button><div class="btn--flex"><button type="button" class="btn btn--primary btn--lg btn--block" id="dmNext3">Complete gift</button></div></div>' +
+            '<span style="display:block;font-size:11px;color:var(--color-text-subtle);text-align:center">Design preview &mdash; no real payment is processed.</span>' +
+          '</div>' +
+          '<div class="donate-modal__step donate-modal__confirm" id="dmStep4" style="display:none">' +
+            '<div id="dmProcessing"><span class="donate-modal__spinner"></span><p style="font-size:14px;color:var(--color-text-muted)">Preparing your gift&hellip;</p></div>' +
+            '<div id="dmDone" style="display:none">' +
+              '<span class="donate-modal__check-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>' +
+              '<h3 id="dmThanksName">Thank you.</h3>' +
+              '<p id="dmSummaryLine"></p>' +
+              '<p id="dmHonorText" style="display:none;font-size:13px;font-style:italic;color:var(--blue-700)"></p>' +
+              '<p style="max-width:380px;font-size:13px;line-height:1.65;color:var(--color-text-muted)">A receipt is on its way to your inbox. You just moved a community forward &mdash; we&rsquo;ll show you exactly how.</p>' +
+              '<button type="button" class="btn btn--outline btn--md" id="dmDoneBtn">Done</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
 
-  function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
-  function symbol() { return donationState.currency === 'NGN' ? '₦' : '$'; }
+    var holder = document.createElement('div');
+    holder.innerHTML = tpl;
+    document.body.appendChild(holder.firstElementChild);
 
-  function renderAmounts() {
-    var presets = donationPresets[donationState.currency];
-    amountsGrid.innerHTML = '';
-    presets.forEach(function (amt, i) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.textContent = symbol() + fmt(amt);
-      if (donationState.amountIdx === i) btn.classList.add('is-active');
-      btn.addEventListener('click', function () {
-        donationState.amountIdx = i;
-        donationState.custom = '';
-        customAmount.value = '';
-        renderAmounts();
-        renderImpact();
+    var dmOverlay = document.getElementById('donateModalOverlay');
+    var dmModal = document.getElementById('donateModal');
+
+    function sym() { return '₦'; }
+    function fmt(v) { return sym() + Math.round(v).toLocaleString('en-US'); }
+    function effAmount() {
+      if (state.useCustom) { var v = parseFloat(state.custom); return isNaN(v) || v <= 0 ? 0 : v; }
+      return PRESETS[state.presetIdx];
+    }
+    function emailOk(v) { return /.+@.+\..+/.test(v); }
+
+    function renderPresets() {
+      var grid = document.getElementById('dmPresets');
+      grid.innerHTML = '';
+      PRESETS.forEach(function (v, i) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'donate-modal__preset' + (!state.useCustom && state.presetIdx === i ? ' is-selected' : '');
+        btn.innerHTML = '<strong>' + fmt(v) + '</strong><span>' + IMPACT[i] + '</span>';
+        btn.addEventListener('click', function () {
+          state.presetIdx = i; state.useCustom = false; state.custom = '';
+          document.getElementById('dmCustomAmount').value = '';
+          renderPresets(); renderStep1();
+        });
+        grid.appendChild(btn);
       });
-      amountsGrid.appendChild(btn);
+    }
+
+    function renderStep1() {
+      var amt = effAmount();
+      var line = state.useCustom
+        ? (amt > 0 ? 'Every naira of your ' + fmt(amt) + ' goes where it’s needed most.' : 'Enter an amount to see its impact.')
+        : IMPACT[state.presetIdx];
+      document.getElementById('dmImpactLine1').textContent = line;
+      var btn = document.getElementById('dmNext1');
+      btn.textContent = amt > 0 ? 'Continue with ' + fmt(amt) : 'Choose an amount';
+      btn.disabled = amt <= 0;
+    }
+
+    function renderStep2() {
+      document.getElementById('dmOnce').classList.toggle('is-selected', state.freq === 'once');
+      document.getElementById('dmMonthly').classList.toggle('is-selected', state.freq === 'monthly');
+      var amt = effAmount();
+      document.getElementById('dmFreqLine').textContent = state.freq === 'monthly'
+        ? fmt(amt) + ' a month keeps programmes running all year.'
+        : state.freq === 'once' ? 'One-time gifts fund the most urgent needs first.' : '';
+    }
+
+    function renderStep3() {
+      var btn = document.getElementById('dmNext3');
+      var amt = effAmount(); var freq = state.freq || 'once';
+      btn.textContent = 'Complete ' + (freq === 'monthly' ? 'monthly' : 'one-time') + ' gift · ' + fmt(amt);
+      btn.disabled = !(state.name.trim() && emailOk(state.email));
+    }
+
+    function showStep(n) {
+      for (var i = 1; i <= 4; i++) {
+        var el = document.getElementById('dmStep' + i);
+        if (el) el.style.display = i === n ? '' : 'none';
+      }
+      document.getElementById('dmProgress').style.display = n < 4 ? 'flex' : 'none';
+      document.getElementById('dmStepLabels').style.display = n < 4 ? 'flex' : 'none';
+      ['dmSeg1', 'dmSeg2', 'dmSeg3'].forEach(function (id, idx) {
+        document.getElementById(id).classList.toggle('is-active', n >= idx + 1);
+      });
+      ['dmLab1', 'dmLab2', 'dmLab3'].forEach(function (id, idx) {
+        document.getElementById(id).classList.toggle('is-active', n === idx + 1);
+      });
+      state.step = n;
+      if (n === 1) renderStep1();
+      if (n === 2) renderStep2();
+      if (n === 3) renderStep3();
+    }
+
+    function openModal(presetIdx) {
+      var idx = typeof presetIdx === 'string' ? parseInt(presetIdx, 10) : presetIdx;
+      if (typeof idx === 'number' && !isNaN(idx) && PRESETS[idx] !== undefined) {
+        state.presetIdx = idx; state.useCustom = false; state.custom = '';
+      }
+      document.getElementById('dmDone').style.display = 'none';
+      document.getElementById('dmProcessing').style.display = '';
+      renderPresets();
+      showStep(1);
+      dmOverlay.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      dmOverlay.classList.remove('is-open');
+      document.body.style.overflow = '';
+      if (state.step === 4) {
+        state = { step: 1, presetIdx: 1, custom: '', useCustom: false, freq: null, name: '', email: '', honor: '', anon: false };
+        document.getElementById('dmCustomAmount').value = '';
+        document.getElementById('dmName').value = '';
+        document.getElementById('dmEmail').value = '';
+        document.getElementById('dmHonor').value = '';
+        document.getElementById('dmAnon').checked = false;
+      }
+    }
+
+    document.getElementById('dmClose').addEventListener('click', closeModal);
+    dmOverlay.addEventListener('click', function (e) { if (e.target === dmOverlay) closeModal(); });
+    dmModal.addEventListener('click', function (e) { e.stopPropagation(); });
+
+    document.getElementById('dmCustomAmount').addEventListener('input', function (e) {
+      e.target.value = e.target.value.replace(/[^0-9]/g, '');
+      state.custom = e.target.value; state.useCustom = true;
+      renderPresets(); renderStep1();
     });
-  }
 
-  function renderImpact() {
-    var presets = donationPresets[donationState.currency];
-    var selectedAmount = donationState.amountIdx >= 0 ? presets[donationState.amountIdx] : (parseInt(donationState.custom, 10) || 0);
-    impactLine.textContent = donationState.amountIdx >= 0 ? donationImpactText[donationState.amountIdx] : 'Every gift helps us reach more families in need.';
-    donateSubmitBtn.textContent = 'Donate ' + symbol() + fmt(selectedAmount) + ' ' + (donationState.freq === 'monthly' ? '/ Month' : 'Now');
-  }
+    document.getElementById('dmNext1').addEventListener('click', function () { if (effAmount() > 0) showStep(2); });
+    document.getElementById('dmOnce').addEventListener('click', function () { state.freq = 'once'; renderStep2(); });
+    document.getElementById('dmMonthly').addEventListener('click', function () { state.freq = 'monthly'; renderStep2(); });
+    document.getElementById('dmBack2').addEventListener('click', function () { showStep(1); });
+    document.getElementById('dmNext2').addEventListener('click', function () { if (!state.freq) state.freq = 'once'; showStep(3); });
+    document.getElementById('dmBack3').addEventListener('click', function () { showStep(2); });
 
-  document.getElementById('freqToggle').querySelectorAll('button').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      donationState.freq = btn.getAttribute('data-freq');
-      document.getElementById('freqToggle').querySelectorAll('button').forEach(function (b) { b.classList.remove('is-active'); });
-      btn.classList.add('is-active');
-      renderImpact();
+    document.getElementById('dmName').addEventListener('input', function (e) { state.name = e.target.value; renderStep3(); });
+    document.getElementById('dmEmail').addEventListener('input', function (e) { state.email = e.target.value; renderStep3(); });
+    document.getElementById('dmHonor').addEventListener('input', function (e) { state.honor = e.target.value; });
+    document.getElementById('dmAnon').addEventListener('change', function (e) { state.anon = e.target.checked; });
+
+    document.getElementById('dmNext3').addEventListener('click', function () {
+      if (!(state.name.trim() && emailOk(state.email))) return;
+      showStep(4);
+      document.getElementById('dmProcessing').style.display = '';
+      document.getElementById('dmDone').style.display = 'none';
+      setTimeout(function () {
+        document.getElementById('dmProcessing').style.display = 'none';
+        document.getElementById('dmDone').style.display = '';
+        var first = state.anon ? 'friend' : (state.name.trim().split(' ')[0] || 'friend');
+        document.getElementById('dmThanksName').textContent = 'Thank you, ' + first + '.';
+        var amt = effAmount(); var freq = state.freq || 'once';
+        document.getElementById('dmSummaryLine').textContent = fmt(amt) + ' · ' + (freq === 'monthly' ? 'Monthly' : 'One-time') + ' gift to Sorasun Foundation';
+        var honorEl = document.getElementById('dmHonorText');
+        if (state.honor.trim()) { honorEl.style.display = ''; honorEl.textContent = 'Dedicated in honor of ' + state.honor.trim(); }
+        else { honorEl.style.display = 'none'; }
+      }, 1100);
     });
-  });
 
-  document.getElementById('currencyToggle').querySelectorAll('button').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      donationState.currency = btn.getAttribute('data-currency');
-      donationState.amountIdx = 1;
-      donationState.custom = '';
-      customAmount.value = '';
-      document.getElementById('currencyToggle').querySelectorAll('button').forEach(function (b) { b.classList.remove('is-active'); });
-      btn.classList.add('is-active');
-      renderAmounts();
-      renderImpact();
+    document.getElementById('dmDoneBtn').addEventListener('click', closeModal);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && dmOverlay.classList.contains('is-open')) closeModal();
     });
-  });
 
-  customAmount.addEventListener('input', function () {
-    customAmount.value = customAmount.value.replace(/[^0-9]/g, '');
-    donationState.custom = customAmount.value;
-    donationState.amountIdx = -1;
-    amountsGrid.querySelectorAll('button').forEach(function (b) { b.classList.remove('is-active'); });
-    renderImpact();
-  });
-
-  renderAmounts();
-  renderImpact();
-
-  var donationForm = document.getElementById('donationForm');
-  var donationThanks = document.getElementById('donationThanks');
-  donationForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    donationForm.classList.add('is-hidden');
-    donationThanks.classList.add('is-active');
-  });
-  document.getElementById('donateAgain').addEventListener('click', function () {
-    donationForm.classList.remove('is-hidden');
-    donationThanks.classList.remove('is-active');
-    donationState = { freq: 'once', currency: 'NGN', amountIdx: 1, custom: '' };
-    customAmount.value = '';
-    document.getElementById('freqToggle').querySelectorAll('button').forEach(function (b, i) { b.classList.toggle('is-active', i === 0); });
-    document.getElementById('currencyToggle').querySelectorAll('button').forEach(function (b, i) { b.classList.toggle('is-active', i === 0); });
-    renderAmounts();
-    renderImpact();
-  });
-  }
+    document.addEventListener('click', function (e) {
+      var trigger = e.target.closest && e.target.closest('[data-donate-trigger]');
+      if (trigger) {
+        e.preventDefault();
+        var preset = trigger.getAttribute('data-preset');
+        openModal(preset);
+      }
+    });
+  })();
 
   /* ---------- Newsletter ---------- */
   var newsletterForm = document.getElementById('newsletterForm');
