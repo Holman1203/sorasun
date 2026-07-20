@@ -50,6 +50,33 @@
     startHeroAutoplay();
   }
 
+  /* ---------- About gallery (Who We Are photo showcase) ---------- */
+  var aboutGallery = document.getElementById('aboutGallery');
+  if (aboutGallery) {
+    var agSlides = aboutGallery.querySelectorAll('.about-gallery__slide');
+    var agThumbs = document.querySelectorAll('#aboutGalleryThumbs button');
+    var agCaption = document.getElementById('aboutGalleryCaption');
+    var agIndex = 0;
+    var agTimer = null;
+
+    function showAboutGallery(i) {
+      agIndex = (i + agSlides.length) % agSlides.length;
+      agSlides.forEach(function (s, idx) { s.classList.toggle('is-active', idx === agIndex); });
+      agThumbs.forEach(function (t, idx) { t.classList.toggle('is-active', idx === agIndex); });
+      if (agCaption) agCaption.textContent = agSlides[agIndex].getAttribute('data-caption') || '';
+    }
+    function startAboutGalleryAutoplay() {
+      stopAboutGalleryAutoplay();
+      agTimer = setInterval(function () { showAboutGallery(agIndex + 1); }, 4000);
+    }
+    function stopAboutGalleryAutoplay() { if (agTimer) clearInterval(agTimer); }
+
+    agThumbs.forEach(function (t, idx) { t.addEventListener('click', function () { showAboutGallery(idx); startAboutGalleryAutoplay(); }); });
+    aboutGallery.addEventListener('mouseenter', stopAboutGalleryAutoplay);
+    aboutGallery.addEventListener('mouseleave', startAboutGalleryAutoplay);
+    startAboutGalleryAutoplay();
+  }
+
   /* ---------- Loader ---------- */
   var loader = document.getElementById('loader');
   var loaderBar = document.getElementById('loaderBar');
@@ -172,31 +199,36 @@
     requestAnimationFrame(tick);
   }
 
-  /* ---------- Success stories carousel ---------- */
-  var storiesWrap = document.getElementById('storiesWrap');
-  if (storiesWrap) {
-    var slides = document.querySelectorAll('.story-slide');
-    var dots = document.querySelectorAll('#storyDots button');
-    var storyIndex = 0;
-    var storyTimer = null;
+  /* ---------- Programs carousel ---------- */
+  var programsCarousel = document.getElementById('programsCarousel');
+  if (programsCarousel) {
+    var programsPrev = document.getElementById('programsPrev');
+    var programsNext = document.getElementById('programsNext');
+    function programsScrollStep() {
+      var card = programsCarousel.querySelector('.program-card');
+      if (!card) return 300;
+      var style = getComputedStyle(programsCarousel);
+      var gap = parseFloat(style.columnGap || style.gap || 20);
+      return card.getBoundingClientRect().width + gap;
+    }
+    if (programsPrev) programsPrev.addEventListener('click', function () { programsCarousel.scrollBy({ left: -programsScrollStep(), behavior: 'smooth' }); });
+    if (programsNext) programsNext.addEventListener('click', function () { programsCarousel.scrollBy({ left: programsScrollStep(), behavior: 'smooth' }); });
+  }
 
-    var showStory = function (i) {
-      storyIndex = (i + slides.length) % slides.length;
-      slides.forEach(function (s, idx) { s.classList.toggle('is-active', idx === storyIndex); });
-      dots.forEach(function (d, idx) { d.classList.toggle('is-active', idx === storyIndex); });
-    };
-    var startAutoplay = function () {
-      stopAutoplay();
-      storyTimer = setInterval(function () { showStory(storyIndex + 1); }, 6500);
-    };
-    var stopAutoplay = function () { if (storyTimer) clearInterval(storyTimer); };
-
-    document.getElementById('storyPrev').addEventListener('click', function () { showStory(storyIndex - 1); startAutoplay(); });
-    document.getElementById('storyNext').addEventListener('click', function () { showStory(storyIndex + 1); startAutoplay(); });
-    dots.forEach(function (d, idx) { d.addEventListener('click', function () { showStory(idx); startAutoplay(); }); });
-    storiesWrap.addEventListener('mouseenter', stopAutoplay);
-    storiesWrap.addEventListener('mouseleave', startAutoplay);
-    startAutoplay();
+  /* ---------- Work gallery carousel (programmes page) ---------- */
+  var workGalleryTrack = document.getElementById('workGalleryTrack');
+  if (workGalleryTrack) {
+    var workGalleryPrev = document.getElementById('workGalleryPrev');
+    var workGalleryNext = document.getElementById('workGalleryNext');
+    function workGalleryScrollStep() {
+      var item = workGalleryTrack.querySelector('.workgallery-item');
+      if (!item) return 300;
+      var style = getComputedStyle(workGalleryTrack);
+      var gap = parseFloat(style.columnGap || style.gap || 20);
+      return item.getBoundingClientRect().width + gap;
+    }
+    if (workGalleryPrev) workGalleryPrev.addEventListener('click', function () { workGalleryTrack.scrollBy({ left: -workGalleryScrollStep(), behavior: 'smooth' }); });
+    if (workGalleryNext) workGalleryNext.addEventListener('click', function () { workGalleryTrack.scrollBy({ left: workGalleryScrollStep(), behavior: 'smooth' }); });
   }
 
   /* ---------- Gallery filter ---------- */
