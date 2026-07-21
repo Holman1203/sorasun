@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Health — Sorasun Foundation</title>
+<meta name="description" content="Sorasun Foundation expands access to primary healthcare, maternal and child health services, and community health education across Adamawa State, Nigeria.">
+<link rel="icon" type="image/png" href="assets/img/logo-mark.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="light">
+
+<a href="#main" class="skip-link">Skip to main content</a>
+<span id="top"></span>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <svg width="60" height="60" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="11" fill="var(--color-primary)"></circle>
+    <path d="M5 14a7 7 0 0 1 14 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></path>
+    <line x1="2.3" y1="14" x2="21.7" y2="14" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></line>
+    <line x1="12" y1="3" x2="12" y2="6.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></line>
+    <line x1="6.2" y1="4.8" x2="7.9" y2="7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></line>
+    <line x1="17.8" y1="4.8" x2="16.1" y2="7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></line>
+  </svg>
+  <div class="loader-track"><div class="loader-bar" id="loaderBar"></div></div>
+</div>
+
+<!-- CONTACT STRIP -->
+<div class="contact-strip">
+  <div class="contact-strip__inner">
+    <div class="contact-strip__left">
+      <a href="tel:+2348136248852"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><span>+234 813 624 8852</span></a>
+      <a href="mailto:sorasun02@gmail.com"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><span>sorasun02@gmail.com</span></a>
+    </div>
+    <div class="contact-strip__right">
+      <span class="contact-strip__location">Yola, Adamawa State · Nigeria</span>
+      <span class="contact-strip__divider"></span>
+      <a href="https://instagram.com/sorasun_foundation">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">X</a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="siteHeader">
+  <div class="container site-header__bar">
+    <a href="index.html" class="brand">
+      <span class="brand__mark"><img src="assets/img/logo-mark.png" alt="Sorasun Foundation"></span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html" class="nav__link">Home</a>
+
+      <div class="nav__item" id="whoWeAreDropdown">
+        <button type="button" class="nav__btn" aria-haspopup="true">
+          Who We Are
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="dropdown dropdown--narrow">
+          <div class="dropdown__panel">
+            <a href="about.html" class="dropdown__item">About Us</a>
+            <a href="about.html#mission" class="dropdown__item">Mission</a>
+            <a href="about.html#vision" class="dropdown__item">Vision and Core Value</a>
+            <a href="about.html#team" class="dropdown__item">Our Team</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav__item" id="whatWeDoDropdown">
+        <button type="button" class="nav__btn" aria-haspopup="true">
+          What We Do
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="dropdown">
+          <div class="dropdown__panel">
+            <div class="dropdown__grid">
+              <a href="health.html" class="dropdown__item">Health</a>
+              <a href="education.html" class="dropdown__item">Education</a>
+              <a href="nutrition.html" class="dropdown__item">Nutrition</a>
+              <a href="wash.html" class="dropdown__item">WASH</a>
+              <a href="livelihood.html" class="dropdown__item">Livelihood</a>
+              <a href="protection.html" class="dropdown__item">Child Protection</a>
+              <a href="peacebuilding.html" class="dropdown__item">Peacebuilding</a>
+              <a href="youth.html" class="dropdown__item">Youth Development</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav__item" id="highlightDropdown">
+        <button type="button" class="nav__btn" aria-haspopup="true">
+          Our Highlight
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="dropdown dropdown--narrow">
+          <div class="dropdown__panel">
+            <a href="news.html" class="dropdown__item">News and Stories</a>
+            <a href="gallery.html" class="dropdown__item">Gallery</a>
+            <a href="events.html" class="dropdown__item">Event</a>
+            <a href="publications.html" class="dropdown__item">Publication</a>
+            <a href="index.html#impact" class="dropdown__item">Our Impact</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav__item" id="involvedDropdown">
+        <button type="button" class="nav__btn" aria-haspopup="true">
+          Get Involved
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="dropdown dropdown--narrow">
+          <div class="dropdown__panel">
+            <a href="careers.html" class="dropdown__item">Career</a>
+            <a href="get-involved.html" class="dropdown__item">Partnership</a>
+          </div>
+        </div>
+      </div>
+          <a href="security-landing.html" class="nav__link">Security</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="icon-btn" aria-label="Search" id="searchToggle">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </button>
+      <button type="button" class="icon-btn" aria-label="Toggle dark mode" id="themeToggle">
+        <svg class="theme-icon--light" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"></circle><line x1="12" y1="1.5" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22.5"></line><line x1="4.2" y1="4.2" x2="6" y2="6"></line><line x1="18" y1="18" x2="19.8" y2="19.8"></line><line x1="1.5" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22.5" y2="12"></line><line x1="4.2" y1="19.8" x2="6" y2="18"></line><line x1="18" y1="6" x2="19.8" y2="4.2"></line></svg>
+        <svg class="theme-icon--dark" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.6A8.2 8.2 0 1 1 10.4 4a6.6 6.6 0 0 0 9.6 9.6z"></path></svg>
+      </button>
+      <a href="index.html#donate" data-donate-trigger class="btn btn--primary btn--md">Donate Now</a>
+      <button type="button" class="icon-btn icon-btn--outline menu-toggle" aria-label="Open menu" id="menuToggle">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="search-bar" id="searchBar">
+    <div class="search-bar__inner">
+      <input type="search" class="input" id="searchInput" placeholder="Search programmes, news, FAQs…" style="max-width:440px" autocomplete="off">
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE DRAWER -->
+<div class="drawer-scrim" id="drawerScrim"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer__close"><button type="button" aria-label="Close menu" id="drawerClose">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="6" y1="18" x2="18" y2="6"></line></svg>
+  </button></div>
+  <nav aria-label="Mobile">
+    <a href="index.html" class="drawer-link">Home</a>
+
+    <span class="drawer__label">Who We Are</span>
+    <a href="about.html" class="drawer-sublink">About Us</a>
+    <a href="about.html#mission" class="drawer-sublink">Mission</a>
+    <a href="about.html#vision" class="drawer-sublink">Vision and Core Value</a>
+    <a href="about.html#team" class="drawer-sublink">Our Team</a>
+
+    <span class="drawer__label">What We Do</span>
+    <a href="health.html" class="drawer-sublink">Health</a>
+    <a href="education.html" class="drawer-sublink">Education</a>
+    <a href="nutrition.html" class="drawer-sublink">Nutrition</a>
+    <a href="wash.html" class="drawer-sublink">WASH</a>
+    <a href="livelihood.html" class="drawer-sublink">Livelihood</a>
+    <a href="protection.html" class="drawer-sublink">Child Protection</a>
+    <a href="peacebuilding.html" class="drawer-sublink">Peacebuilding</a>
+    <a href="youth.html" class="drawer-sublink">Youth Development</a>
+
+    <span class="drawer__label">Our Highlight</span>
+    <a href="news.html" class="drawer-sublink">News and Stories</a>
+    <a href="gallery.html" class="drawer-sublink">Gallery</a>
+    <a href="events.html" class="drawer-sublink">Event</a>
+    <a href="publications.html" class="drawer-sublink">Publication</a>
+    <a href="index.html#impact" class="drawer-sublink">Our Impact</a>
+
+    <span class="drawer__label">Get Involved</span>
+    <a href="careers.html" class="drawer-sublink">Career</a>
+    <a href="get-involved.html" class="drawer-sublink">Partnership</a>
+      <a href="security-landing.html" class="drawer-link">Security</a>
+  </nav>
+  <div class="drawer__cta">
+    <a href="index.html#donate" data-donate-trigger class="btn btn--primary btn--lg btn--block drawer-link">Donate Now</a>
+    <a href="index.html#contact" class="drawer-link drawer__contact">Contact Us</a>
+  </div>
+</div>
+
+<!-- ================= MAIN ================= -->
+<main id="main">
+
+<!-- PAGE HERO -->
+<section class="hero hero--compact" aria-label="Page header" id="heroSlider">
+  <div class="hero-slide is-active" data-index="0">
+    <img class="hero-slide__bg" src="assets/img1/fb9.jpg" alt="" loading="eager">
+    <div class="hero-slide__overlay"></div>
+    <div class="hero__inner reveal is-visible" data-reveal="pagehero1">
+      <span class="hero__badge">What We Do · Health</span>
+      <h1>Primary Healthcare Where It's Needed Most</h1>
+      <p>Expanding access to primary healthcare, maternal and child health services, and community health education in underserved communities across Adamawa State.</p>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="programs.html">What We Do</a><span>/</span><span aria-current="page">Health</span></nav>
+    </div>
+  </div>
+</section>
+
+<!-- HEALTH DETAIL -->
+<section class="bg-base" aria-label="Health programme">
+  <div class="container reveal" data-reveal="detail">
+    <div class="about-grid">
+      <div class="about-photo"><img src="assets/img1/fb9.jpg" alt="UNICEF-supported maternal and newborn health outreach" style="width:100%;height:100%;object-fit:cover"></div>
+      <div class="about-copy">
+        <span class="eyebrow">Health</span>
+        <h2>Care That Meets Families Where They Are</h2>
+        <p>We expand access to primary healthcare, maternal and child health services, and community health education in underserved communities across Adamawa State, working through mobile clinics and trained community health workers.</p>
+        <div class="serve-grid">
+          <div>
+            <h4>Who We Serve</h4>
+            <ul class="serve-list">
+              <li>Pregnant &amp; nursing mothers</li>
+              <li>Children under 5</li>
+              <li>Women of reproductive age</li>
+              <li>Elderly &amp; persons with disabilities</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Key Activities</h4>
+            <ul class="check-list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Mobile health outreach clinics</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Maternal &amp; child health services</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Community health worker training</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Health education campaigns</li>
+            </ul>
+          </div>
+        </div>
+        <span class="stat-pill">18,400+ patients reached in 2025</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IN ACTION -->
+<section class="bg-raised" aria-label="Health in action">
+  <div class="container reveal" data-reveal="gallery">
+    <div class="section-head">
+      <span class="eyebrow">Health In Action</span>
+      <h2>Real Moments From The Field</h2>
+    </div>
+    <div class="workgallery-track" style="overflow-x:visible;flex-wrap:wrap;justify-content:center">
+      <div class="workgallery-item"><img src="assets/img1/fb9.jpg" alt="UNICEF-supported maternal and newborn health event" loading="lazy"><span class="workgallery-item__caption">Maternal &amp; newborn care with UNICEF</span></div>
+      <div class="workgallery-item"><img src="assets/img1/fb6.jpg" alt="World No Tobacco Day health campaign" loading="lazy"><span class="workgallery-item__caption">World No Tobacco Day, Specialist Hospital Yola</span></div>
+      <div class="workgallery-item"><img src="assets/img1/fb7.jpg" alt="Health team with WHO and Ministry of Health partners" loading="lazy"><span class="workgallery-item__caption">Coordination with WHO &amp; Ministry of Health</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLORE OTHER PROGRAMMES -->
+<section class="bg-base" aria-label="Explore other programmes">
+  <div class="container reveal" data-reveal="explore">
+    <div class="section-head">
+      <span class="eyebrow">Explore More</span>
+      <h2>Other Programmes</h2>
+    </div>
+    <div class="program-switcher">
+      <span class="is-current">Health</span>
+      <a href="education.html">Education</a>
+      <a href="nutrition.html">Nutrition</a>
+      <a href="wash.html">WASH</a>
+      <a href="livelihood.html">Livelihood</a>
+      <a href="protection.html">Child Protection</a>
+      <a href="peacebuilding.html">Peacebuilding</a>
+      <a href="youth.html">Youth Development</a>
+    </div>
+    <div style="text-align:center;margin-top:28px">
+      <a href="programs.html" class="btn btn--secondary btn--lg">View All Programmes</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="bg-dark" aria-label="Support this programme" style="position:relative;overflow:hidden">
+  <div class="container reveal" data-reveal="cta" style="max-width:700px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px">
+    <span class="eyebrow" style="color:var(--blue-200)">Support This Work</span>
+    <h2 style="color:#fff;margin:0">Help Us Reach More Families With Care</h2>
+    <p style="color:rgba(255,255,255,.78);margin:0">Every donation funds real health activities for real families across Adamawa State.</p>
+    <div class="hero__actions" style="margin-top:6px">
+      <a href="index.html#donate" data-donate-trigger class="btn btn--primary btn--lg">Donate Now</a>
+      <a href="get-involved.html" class="btn btn--secondary btn--lg">Get Involved</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer" data-theme="dark">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand__row">
+          <span class="brand__mark"><img src="assets/img/logo-mark.png" alt="Sorasun Foundation"></span>
+        </div>
+        <p>A non-governmental, non-profit organization founded in 2020, delivering humanitarian and development programmes across Adamawa State, Nigeria.</p>
+        <div class="social-row">
+          <a href="https://instagram.com/sorasun_foundation" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4.5"></circle><circle cx="17.2" cy="6.8" r="1"></circle></svg></a>
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="X"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="4" x2="20" y2="20"></line><line x1="20" y1="4" x2="4" y2="20"></line></svg></a>
+          <a href="#" aria-label="LinkedIn" style="font-size:12px">in</a>
+          <a href="#" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="3"></rect><polygon points="10 9 15 12 10 15" fill="currentColor" stroke="none"></polygon></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <span class="head">Quick Links</span>
+        <a href="about.html">About Us</a>
+        <a href="index.html#impact">Our Impact</a>
+        <a href="success-stories.html">Success Stories</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="news.html">News</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+
+      <div class="footer-col">
+        <span class="head">Get Involved</span>
+        <a href="get-involved.html">Volunteer</a>
+        <a href="index.html#donate" data-donate-trigger>Donate</a>
+        <a href="get-involved.html">Partner With Us</a>
+        <a href="careers.html">Careers</a>
+        <a href="careers.html">Internships</a>
+      </div>
+
+      <div class="footer-col">
+        <span class="head">Stay Updated</span>
+        <p style="margin:0;color:var(--color-text-muted);font-size:var(--text-sm);line-height:var(--leading-snug)">Get programme updates and impact stories in your inbox.</p>
+        <p class="newsletter-msg" id="newsletterMsg">Subscribed! Thank you for joining us.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" required class="input" id="newsletterEmail" placeholder="Your email address">
+          <button type="submit" class="btn btn--primary btn--md btn--block">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Sorasun Foundation. All rights reserved. · Reg. No. CAC/IT/NO 150670</span>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING CONTROLS -->
+<a href="index.html#donate" data-donate-trigger aria-label="Donate now" class="fab-donate">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 20.3l-1.4-1.3C5.4 14.6 2 11.5 2 7.7 2 4.6 4.4 2 7.5 2c1.7 0 3.4.8 4.5 2.1C13.1 2.8 14.8 2 16.5 2 19.6 2 22 4.6 22 7.7c0 3.8-3.4 6.9-8.6 11.3L12 20.3z"></path></svg>
+  Donate
+</a>
+<a href="#top" aria-label="Back to top" class="fab-top" id="backToTop">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+</a>
+
+<script src="js/main.js"></script>
+</body>
+</html>
