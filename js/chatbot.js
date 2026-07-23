@@ -202,6 +202,15 @@
 
   var INITIAL_CHIPS = ['about', 'programs', 'donate', 'contact', 'careers'];
 
+  var MENU_ICONS = {
+    about: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="11" x2="12" y2="16.5"></line><circle cx="12" cy="7.8" r=".9" fill="currentColor" stroke="none"></circle></svg>',
+    programs: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>',
+    donate: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 20.3l-1.4-1.3C5.4 14.6 2 11.5 2 7.7 2 4.6 4.4 2 7.5 2c1.7 0 3.4.8 4.5 2.1C13.1 2.8 14.8 2 16.5 2 19.6 2 22 4.6 22 7.7c0 3.8-3.4 6.9-8.6 11.3L12 20.3z"></path></svg>',
+    contact: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>',
+    careers: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>'
+  };
+  var CHEVRON_ICON = '<svg class="chatbot-menu__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+
   function kbById(id) {
     for (var i = 0; i < KB.length; i++) { if (KB[i].id === id) return KB[i]; }
     return null;
@@ -264,6 +273,23 @@
       });
     }
 
+    function renderMenu(ids) {
+      var menu = document.createElement('div');
+      menu.className = 'chatbot-menu';
+      (ids || []).forEach(function (id) {
+        var entry = kbById(id);
+        if (!entry || !entry.label) return;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chatbot-menu__item';
+        btn.innerHTML = '<span class="chatbot-menu__icon">' + (MENU_ICONS[id] || '') + '</span><span>' + entry.label + '</span>' + CHEVRON_ICON;
+        btn.addEventListener('click', function () { menu.remove(); handleUserText(entry.label); });
+        menu.appendChild(btn);
+      });
+      messagesEl.appendChild(menu);
+      scrollToBottom();
+    }
+
     function respond(entry) {
       var typing = document.createElement('div');
       typing.className = 'chatbot-typing';
@@ -291,7 +317,7 @@
       if (!opened) {
         opened = true;
         addMessage("Hello! I'm the Sorasun Foundation assistant. Ask me about our mission, programmes, donating, volunteering, or how to reach us.", 'bot');
-        renderChips(INITIAL_CHIPS);
+        renderMenu(INITIAL_CHIPS);
       }
       setTimeout(function () { input.focus(); }, 150);
     }
