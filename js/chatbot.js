@@ -25,28 +25,28 @@
       id: 'mission',
       keywords: ['mission'],
       label: 'Our Mission',
-      answer: "Sorasun Foundation (SRF) delivers humanitarian and sustainable development interventions to vulnerable communities affected by natural disasters and man-made emergencies — providing WASH, health, nutrition, protection, education, and livelihood support to meet urgent needs and build lasting resilience.",
+      answer: "To liberate and empower vulnerable individuals and communities through humanitarian and developmental service, ensuring equitable access to basic needs, recovery programs, and sustainable opportunities that promote self-reliance.",
       followups: ['vision', 'values', 'programs']
     },
     {
       id: 'vision',
       keywords: ['vision'],
       label: 'Our Vision',
-      answer: "To be a leading humanitarian organization setting the benchmark for ethical, innovative practice — liberating lives and building resilient, thriving communities.",
+      answer: "To create a world where every individual has access to the opportunities, resources, and support needed to live with dignity.",
       followups: ['mission', 'values']
     },
     {
       id: 'values',
       keywords: ['value', 'values', 'core value', 'principles'],
       label: 'Our Core Values',
-      answer: "Our five core values are Humanity, Integrity, Accountability, Teamwork and Dedication — they guide every programme we run and every community we serve.",
+      answer: "Our five core values are Humanity, Integrity, Resilience, Accountability and Inclusivity — they guide every programme we run and every community we serve.",
       followups: ['mission', 'about']
     },
     {
       id: 'programs',
       keywords: ['program', 'programs', 'programme', 'programmes', 'what do you do', 'services', 'sectors', 'thematic', 'sector', 'what we do'],
       label: 'Our Programmes',
-      answer: "We run eight programmes: Health, Education, Nutrition, WASH (Water, Sanitation & Hygiene), Livelihood, Child Protection, Peacebuilding and Youth Development. Visit our What We Do page (programs.html) to explore each one in detail.",
+      answer: "We run eight programmes: Health, Education, Nutrition, WASH (Water, Sanitation & Hygiene), Food Security & Livelihood, Child Protection, Peacebuilding and Youth Development. Visit our What We Do page (programs.html) to explore each one in detail.",
       followups: ['wash', 'health', 'impact']
     },
     {
@@ -79,9 +79,9 @@
     },
     {
       id: 'livelihood',
-      keywords: ['livelihood', 'vocational', 'skills training', 'microfinance', 'income'],
+      keywords: ['livelihood', 'food security', 'vocational', 'skills training', 'microfinance', 'income'],
       label: null,
-      answer: "Our Livelihood programme equips women and youth with vocational skills, start-up grants and market access to build sustainable household income. See livelihood.html for details.",
+      answer: "Our Food Security & Livelihood programme equips women and youth with vocational skills, start-up grants and market access, while connecting food-insecure households to emergency food and cash assistance. See livelihood.html for details.",
       followups: ['programs', 'impact']
     },
     {
@@ -225,13 +225,17 @@
     return new RegExp('\\b' + escaped + '\\b').test(norm);
   }
 
+  // Generic words that appear across many programme names ("programme" fits every
+  // programme's own name too) — weighted down so a specific programme match always wins ties.
+  var WEAK_KEYWORDS = ['program', 'programs', 'programme', 'programmes'];
+
   function findAnswer(text) {
     var norm = normalize(text);
     var best = null, bestScore = 0;
     KB.forEach(function (entry) {
       var score = 0;
       entry.keywords.forEach(function (k) {
-        if (keywordMatches(norm, k)) score += k.split(' ').length;
+        if (keywordMatches(norm, k)) score += WEAK_KEYWORDS.indexOf(k) !== -1 ? 0.5 : k.split(' ').length;
       });
       if (score > bestScore) { bestScore = score; best = entry; }
     });
