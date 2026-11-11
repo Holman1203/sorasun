@@ -116,7 +116,7 @@
       id: 'impact',
       keywords: ['impact', 'reach', 'how many', 'lives touched', 'results', 'achievements'],
       label: 'Our Impact',
-      answer: "Since 2020 we have reached 85,000+ people across 5 states through 8 programmes, working alongside 15+ partner organisations. See our full impact report on the Our Impact page.",
+      answer: "Since 2020 we have reached 170,000+ people across 5 states through 8 programmes, working alongside 15+ partner organisations. See our full impact report on the Our Impact page.",
       followups: ['projects', 'partners']
     },
     {
