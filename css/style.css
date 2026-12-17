@@ -1022,7 +1022,7 @@ section { padding: 56px 24px; }
 }
 .fab-donate:hover { transform: translateY(-3px); }
 .fab-top {
-  position: fixed; right: 30px; bottom: 96px; z-index: 150; width: 42px; height: 42px; border-radius: 50%;
+  position: fixed; right: 88px; bottom: 30px; z-index: 150; width: 42px; height: 42px; border-radius: 50%;
   background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-text);
   display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: var(--shadow-md);
   opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .2s ease;
@@ -1032,7 +1032,7 @@ section { padding: 56px 24px; }
 
 /* ---------- Chatbot ---------- */
 .chatbot-fab {
-  position: fixed; right: 22px; bottom: 160px; z-index: 150; width: 56px; height: 56px; border-radius: 50%;
+  position: fixed; right: 22px; bottom: 22px; z-index: 150; width: 56px; height: 56px; border-radius: 50%;
   background: var(--color-primary); color: #fff; border: none; cursor: pointer; display: flex; align-items: center;
   justify-content: center; box-shadow: var(--shadow-lg); transition: transform .2s ease;
 }
@@ -1050,8 +1050,8 @@ section { padding: 56px 24px; }
 @keyframes chatbot-dot-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 
 .chatbot-panel {
-  position: fixed; right: 22px; bottom: 228px; z-index: 200; width: 360px; max-width: calc(100vw - 40px);
-  height: 520px; max-height: calc(100vh - 260px); background: var(--color-surface); border: 1px solid var(--color-border);
+  position: fixed; right: 22px; bottom: 90px; z-index: 200; width: 360px; max-width: calc(100vw - 40px);
+  height: 520px; max-height: calc(100vh - 130px); background: var(--color-surface); border: 1px solid var(--color-border);
   border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); display: flex; flex-direction: column; overflow: hidden;
   opacity: 0; transform: translateY(16px) scale(.98); pointer-events: none; transition: opacity .2s ease, transform .2s ease;
 }
@@ -1133,15 +1133,15 @@ section { padding: 56px 24px; }
 
 
 /* ---------- Stat band ---------- */
-.stat-band { background: radial-gradient(900px 460px at 85% -30%, rgba(96,165,250,.22), transparent 60%), linear-gradient(160deg, var(--blue-900), var(--blue-800)); }
-.stat-band__inner { max-width: 1280px; margin: 0 auto; padding: 44px 24px 48px; }
-.stat-band__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 44px; flex-wrap: wrap; }
-.stat-band__head h2 { margin: 0; color: #fff; font-size: clamp(1.75rem, 1.5rem + 1.2vw, 2.375rem); font-weight: 600; letter-spacing: -.02em; }
+.stat-band { padding-top: 0; padding-bottom: 0; background: radial-gradient(900px 460px at 85% -30%, rgba(96,165,250,.22), transparent 60%), linear-gradient(160deg, var(--blue-900), var(--blue-800)); }
+.stat-band__inner { max-width: 1280px; margin: 0 auto; padding: 28px 24px 30px; }
+.stat-band__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 20px; flex-wrap: wrap; }
+.stat-band__head h2 { margin: 0; color: #fff; font-size: clamp(1.4rem, 1.2rem + .9vw, 1.9rem); font-weight: 600; letter-spacing: -.02em; }
 .stat-band__head span { color: rgba(255,255,255,.55); font-size: 13px; }
 .stat-band__grid { display: grid; grid-template-columns: repeat(4,1fr); }
-.stat-band__item { display: flex; flex-direction: column; gap: 8px; padding: 0 28px; border-left: 1px solid rgba(255,255,255,.14); }
+.stat-band__item { display: flex; flex-direction: column; gap: 6px; padding: 0 28px; border-left: 1px solid rgba(255,255,255,.14); }
 .stat-band__item:first-child { padding-left: 0; border-left: none; }
-.stat-band__num { font-family: var(--font-display); font-style: italic; color: #fff; font-size: clamp(1.75rem, 1.5rem + 1.2vw, 2.75rem); font-weight: 600; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat-band__num { font-family: var(--font-display); font-style: italic; color: #fff; font-size: clamp(1.5rem, 1.3rem + 1vw, 2.2rem); font-weight: 600; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
 .stat-band__label { color: var(--blue-300); font-size: 11.5px; font-weight: 600; letter-spacing: .14em; }
 
 /* ---------- Quote heading + numbered feature list (About) ---------- */
@@ -1328,8 +1328,7 @@ body:has(.hero--duotone) .nav__link,
 body:has(.hero--duotone) .nav__btn { font-weight: 500; letter-spacing: .01em; }
 body:has(.hero--duotone) .nav__link:first-child { color: var(--blue-700); position: relative; }
 body:has(.hero--duotone) .nav__link:first-child::after { content: ''; position: absolute; left: 11px; right: 11px; bottom: 2px; height: 2px; background: var(--hero-accent); border-radius: 2px; }
-body:has(.hero--duotone) .header-actions .btn--primary,
-body:has(.hero--duotone) .fab-donate { background: var(--hero-accent); color: var(--hero-ink); border-color: transparent; }
+body:has(.hero--duotone) .header-actions .btn--primary { background: var(--hero-accent); color: var(--hero-ink); border-color: transparent; }
 body:has(.hero--duotone) .header-actions .btn--primary { border-radius: 8px; font-weight: 700; }
 body:has(.hero--duotone) .header-actions .btn--primary:hover,
 body:has(.hero--duotone) .fab-donate:hover { background: var(--hero-accent-hover); }
