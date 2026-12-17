@@ -207,7 +207,7 @@
               }
               var mx = a.x - mouse.x, my = a.y - mouse.y, md = mx * mx + my * my;
               if (md < 160 * 160) {
-                fctx.strokeStyle = 'rgba(242,135,58,' + (0.5 * (1 - Math.sqrt(md) / 160)).toFixed(3) + ')';
+                fctx.strokeStyle = 'rgba(224,110,29,' + (0.5 * (1 - Math.sqrt(md) / 160)).toFixed(3) + ')';
                 fctx.beginPath(); fctx.moveTo(a.x, a.y); fctx.lineTo(mouse.x, mouse.y); fctx.stroke();
               }
             }
