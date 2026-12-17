@@ -27,27 +27,149 @@
     var heroIndexEls = document.querySelectorAll('#heroIndex span');
     var heroPrev = document.getElementById('heroPrev');
     var heroNext = document.getElementById('heroNext');
+    var heroScroll = heroSlider.querySelector('.hero-scroll');
     var heroIndex = 0;
-    var heroTimer = null;
+    var HERO_MS = 7000;
+    var heroElapsed = 0;
+    var heroLast = 0;
+    var heroPaused = false;
+    var heroInView = true;
+    var isHome = heroSlider.classList.contains('hero--duotone');
+    var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var finePointer = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+
+    /* Count the slide's headline number up from zero when the slide appears (e.g. 18,000+). */
+    function countUp(slide) {
+      var el = slide.querySelector('.hero__stat-num');
+      if (!el) return;
+      if (!el.getAttribute('data-final')) el.setAttribute('data-final', el.textContent);
+      var final = el.getAttribute('data-final');
+      var m = final.match(/^([\d,]+)(.*)$/);
+      if (!m || reduceMotion) { el.textContent = final; return; }
+      var target = parseInt(m[1].replace(/,/g, ''), 10);
+      var suffix = m[2];
+      var start = null;
+      var duration = 1500;
+      if (el._raf) cancelAnimationFrame(el._raf);
+      function step(now) {
+        if (start === null) start = now;
+        var t = Math.min((now - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(target * eased).toLocaleString('en-US') + suffix;
+        if (t < 1) el._raf = requestAnimationFrame(step); else el.textContent = final;
+      }
+      el.textContent = '0' + suffix;
+      el._raf = requestAnimationFrame(step);
+    }
 
     function showHero(i) {
       heroIndex = (i + heroSlides.length) % heroSlides.length;
       heroSlides.forEach(function (s, idx) { s.classList.toggle('is-active', idx === heroIndex); });
       heroDots.forEach(function (d, idx) { d.classList.toggle('is-active', idx === heroIndex); });
       heroIndexEls.forEach(function (s, idx) { s.classList.toggle('is-active', idx === heroIndex); });
+      heroElapsed = 0;
+      heroSlider.style.setProperty('--p', '0');
+      if (isHome) countUp(heroSlides[heroIndex]);
     }
-    function startHeroAutoplay() {
-      stopHeroAutoplay();
-      heroTimer = setInterval(function () { showHero(heroIndex + 1); }, 7000);
-    }
-    function stopHeroAutoplay() { if (heroTimer) clearInterval(heroTimer); }
 
-    heroDots.forEach(function (d, idx) { d.addEventListener('click', function () { showHero(idx); startHeroAutoplay(); }); });
-    if (heroPrev) heroPrev.addEventListener('click', function () { showHero(heroIndex - 1); startHeroAutoplay(); });
-    if (heroNext) heroNext.addEventListener('click', function () { showHero(heroIndex + 1); startHeroAutoplay(); });
-    heroSlider.addEventListener('mouseenter', stopHeroAutoplay);
-    heroSlider.addEventListener('mouseleave', startHeroAutoplay);
-    startHeroAutoplay();
+    /* Autoplay: a frame loop that advances every HERO_MS, fills the active dot, and holds while the visitor
+       hovers or focuses the hero, drags, scrolls the hero out of view, switches tabs, or prefers reduced motion. */
+    function heroTick(now) {
+      var dt = Math.min(now - heroLast, 100);
+      heroLast = now;
+      if (!heroPaused && heroInView && !document.hidden && !reduceMotion) {
+        heroElapsed += dt;
+        if (heroElapsed >= HERO_MS) showHero(heroIndex + 1);
+        else heroSlider.style.setProperty('--p', (heroElapsed / HERO_MS).toFixed(4));
+      }
+      requestAnimationFrame(heroTick);
+    }
+    heroLast = performance.now();
+    requestAnimationFrame(heroTick);
+
+    heroDots.forEach(function (d, idx) { d.addEventListener('click', function () { showHero(idx); }); });
+    if (heroPrev) heroPrev.addEventListener('click', function () { showHero(heroIndex - 1); });
+    if (heroNext) heroNext.addEventListener('click', function () { showHero(heroIndex + 1); });
+    var heroHover = false, heroFocus = false;
+    function syncHeroPause() { heroPaused = heroHover || heroFocus; }
+    heroSlider.addEventListener('mouseenter', function () { heroHover = true; syncHeroPause(); });
+    heroSlider.addEventListener('mouseleave', function () { heroHover = false; syncHeroPause(); });
+    /* Only keyboard focus holds the slider; a mouse click on a dot or arrow must not freeze it. */
+    heroSlider.addEventListener('focusin', function (e) {
+      try { heroFocus = e.target.matches(':focus-visible'); } catch (err) { heroFocus = false; }
+      syncHeroPause();
+    });
+    heroSlider.addEventListener('focusout', function () { heroFocus = false; syncHeroPause(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) { heroInView = entries[0].isIntersecting; }, { threshold: 0.25 }).observe(heroSlider);
+    }
+
+    /* Keyboard: left / right arrows move between slides while focus is inside the hero. */
+    heroSlider.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { showHero(heroIndex - 1); }
+      else if (e.key === 'ArrowRight') { showHero(heroIndex + 1); }
+    });
+
+    /* Touch: swipe left / right. */
+    var swipeX = 0, swipeY = 0;
+    heroSlider.addEventListener('touchstart', function (e) {
+      swipeX = e.changedTouches[0].clientX; swipeY = e.changedTouches[0].clientY;
+    }, { passive: true });
+    heroSlider.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - swipeX;
+      var dy = e.changedTouches[0].clientY - swipeY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) showHero(heroIndex + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    if (isHome) {
+      /* Slide numbers and the scroll cue become real controls. */
+      heroIndexEls.forEach(function (s, idx) {
+        s.setAttribute('role', 'button');
+        s.setAttribute('tabindex', '0');
+        s.setAttribute('aria-label', 'Show slide ' + (idx + 1));
+        s.addEventListener('click', function () { showHero(idx); });
+        s.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showHero(idx); } });
+      });
+      if (heroScroll) {
+        heroScroll.setAttribute('role', 'button');
+        heroScroll.setAttribute('tabindex', '0');
+        heroScroll.setAttribute('aria-label', 'Scroll to the next section');
+        var goNext = function () {
+          var next = heroSlider.nextElementSibling;
+          if (next) next.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        };
+        heroScroll.addEventListener('click', goNext);
+        heroScroll.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goNext(); } });
+      }
+
+      /* Depth: the photo drifts with the pointer and slowly with scroll; the text counter-drifts slightly. */
+      if (!reduceMotion) {
+        if (finePointer) {
+          heroSlider.addEventListener('pointermove', function (e) {
+            var r = heroSlider.getBoundingClientRect();
+            var nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+            var ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+            heroSlider.style.setProperty('--hx', (nx * -14).toFixed(1) + 'px');
+            heroSlider.style.setProperty('--hy', (ny * -10).toFixed(1) + 'px');
+          });
+          heroSlider.addEventListener('mouseleave', function () {
+            heroSlider.style.setProperty('--hx', '0px');
+            heroSlider.style.setProperty('--hy', '0px');
+          });
+        }
+        var scrollTicking = false;
+        window.addEventListener('scroll', function () {
+          if (scrollTicking) return;
+          scrollTicking = true;
+          requestAnimationFrame(function () {
+            heroSlider.style.setProperty('--hs', Math.min(30, window.scrollY * 0.1).toFixed(1) + 'px');
+            scrollTicking = false;
+          });
+        }, { passive: true });
+      }
+
+      countUp(heroSlides[0]);
+    }
   }
 
   /* ---------- About gallery (Who We Are photo showcase) ---------- */
