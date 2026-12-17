@@ -168,6 +168,61 @@
         }, { passive: true });
       }
 
+      /* Floating particle network: drifting dots joined by faint lines; the pointer joins in. */
+      if (!reduceMotion) {
+        var fx = document.createElement('canvas');
+        fx.className = 'hero__fx';
+        fx.setAttribute('aria-hidden', 'true');
+        heroSlider.insertBefore(fx, heroSlider.firstChild);
+        var fctx = fx.getContext('2d');
+        var dots = [], fw = 0, fh = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var mouse = { x: -999, y: -999 };
+        var LINK = 120;
+        function sizeFx() {
+          fw = heroSlider.clientWidth; fh = heroSlider.clientHeight;
+          fx.width = fw * dpr; fx.height = fh * dpr;
+          fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          var n = Math.max(18, Math.min(60, Math.round(fw * fh / 22000)));
+          dots = [];
+          for (var i = 0; i < n; i++) {
+            dots.push({ x: Math.random() * fw, y: Math.random() * fh, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3, r: Math.random() * 1.4 + .8 });
+          }
+        }
+        function drawFx() {
+          if (heroInView && !document.hidden) {
+            fctx.clearRect(0, 0, fw, fh);
+            for (var i = 0; i < dots.length; i++) {
+              var a = dots[i];
+              a.x += a.vx; a.y += a.vy;
+              if (a.x < 0 || a.x > fw) a.vx *= -1;
+              if (a.y < 0 || a.y > fh) a.vy *= -1;
+              fctx.beginPath(); fctx.arc(a.x, a.y, a.r, 0, 6.2832);
+              fctx.fillStyle = 'rgba(255,214,170,.75)'; fctx.fill();
+              for (var j = i + 1; j < dots.length; j++) {
+                var b = dots[j], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
+                if (d < LINK * LINK) {
+                  fctx.strokeStyle = 'rgba(255,255,255,' + (0.22 * (1 - Math.sqrt(d) / LINK)).toFixed(3) + ')';
+                  fctx.lineWidth = 1; fctx.beginPath(); fctx.moveTo(a.x, a.y); fctx.lineTo(b.x, b.y); fctx.stroke();
+                }
+              }
+              var mx = a.x - mouse.x, my = a.y - mouse.y, md = mx * mx + my * my;
+              if (md < 160 * 160) {
+                fctx.strokeStyle = 'rgba(242,135,58,' + (0.5 * (1 - Math.sqrt(md) / 160)).toFixed(3) + ')';
+                fctx.beginPath(); fctx.moveTo(a.x, a.y); fctx.lineTo(mouse.x, mouse.y); fctx.stroke();
+              }
+            }
+          }
+          requestAnimationFrame(drawFx);
+        }
+        sizeFx();
+        window.addEventListener('resize', sizeFx);
+        heroSlider.addEventListener('pointermove', function (e) {
+          var r = heroSlider.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+        });
+        heroSlider.addEventListener('mouseleave', function () { mouse.x = -999; mouse.y = -999; });
+        requestAnimationFrame(drawFx);
+      }
+
       countUp(heroSlides[0]);
     }
   }
