@@ -1383,3 +1383,36 @@ body:has(.hero--duotone) .fab-donate:hover { background: var(--hero-accent-hover
 .hero--duotone h1, .hero--duotone .hero__stat-num { font-size-adjust: none; }
 /* Small headings in Cormorant need extra weight to stay legible */
 h3, h4, h5, h6 { font-weight: 700; }
+
+/* ============================================================
+   Two-colour brand system (from the hero): Sorasun blue + warm orange
+   Blue = structure, links, icons.  Orange = calls to action and highlights.
+   ============================================================ */
+:root, [data-theme='light'], [data-theme='dark'] {
+  --accent: #f2873a; --accent-hover: #ff9a53; --accent-ink: #0b2540; --accent-text: #c2570c; --cream: #f6f1e7;
+}
+[data-theme='dark'] { --accent-text: #f5a35f; }
+
+/* Buttons: every primary call to action (Donate, Subscribe, Apply, Submit) uses the accent */
+.btn--primary { background: var(--accent); color: var(--accent-ink); }
+.btn--primary:hover { background: var(--accent-hover); }
+.btn--primary:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent); }
+
+/* Header: warm cream bar on every page */
+.site-header { background: color-mix(in srgb, var(--cream) 94%, transparent); border-bottom-color: rgba(11,37,64,.08); }
+[data-theme='dark'] .site-header { background: color-mix(in srgb, var(--color-surface) 90%, transparent); border-bottom-color: var(--color-border); }
+
+/* Highlights: italic heading words, eyebrow rules, stat labels */
+.mosaic-copy h2 em { color: var(--accent-text); }
+.about-dark-copy h2 em { color: var(--accent); }
+.mosaic-copy .eyebrow::before { background: var(--accent); }
+.stat-band__label { color: var(--accent); }
+
+/* Interior page headers share the homepage hero treatment (flat blue wash, orange badge and accent word) */
+.hero:not(.hero--duotone) .hero-slide__overlay { background: rgba(12,38,120,.50); }
+.hero:not(.hero--duotone) .hero__badge { background: rgba(8,24,48,.45); border: 1px solid var(--accent); color: var(--accent); border-radius: 6px; font-size: 11px; letter-spacing: .14em; }
+.hero:not(.hero--duotone) .hero__badge i { background: var(--accent); border-radius: 1px; transform: rotate(45deg); }
+.hero:not(.hero--duotone) h1 { color: var(--cream); }
+.hero:not(.hero--duotone) h1 em { color: var(--accent); }
+.hero:not(.hero--duotone) .hero-dots button.is-active { background: var(--accent); }
+.hero:not(.hero--duotone) .breadcrumb a:hover { color: var(--accent); }
