@@ -1416,3 +1416,19 @@ h3, h4, h5, h6 { font-weight: 700; }
 .hero:not(.hero--duotone) h1 em { color: var(--accent); }
 .hero:not(.hero--duotone) .hero-dots button.is-active { background: var(--accent); }
 .hero:not(.hero--duotone) .breadcrumb a:hover { color: var(--accent); }
+
+/* Chatbot: orange launcher and user messages, blue header (both brand colours) */
+.chatbot-fab { background: var(--accent); color: var(--accent-ink); }
+.chatbot-fab:hover { background: var(--accent-hover); }
+.chatbot-fab::before, .chatbot-fab::after { border-color: var(--accent); }
+.chatbot-fab__dot { border-color: var(--accent); }
+.chatbot-panel__head { border-bottom: 3px solid var(--accent); }
+.chatbot-msg--user { background: var(--accent); color: var(--accent-ink); }
+.chatbot-quickreplies button { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent-text); }
+.chatbot-quickreplies button:hover { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+.chatbot-menu__item:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.chatbot-menu__icon { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent-text); }
+.chatbot-input-row button { background: var(--accent); color: var(--accent-ink); }
+.chatbot-input-row input:focus { border-color: var(--accent); }
+/* keep hero slider arrows clear of the chat launcher on small screens */
+@media (max-width: 720px) { .hero--duotone .hero-controls { bottom: 104px; } }
